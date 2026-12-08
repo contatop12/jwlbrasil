@@ -227,7 +227,7 @@ export const legalPage = (slug: 'politica-de-privacidade' | 'termos-de-uso', o: 
   const isHead = (b: { t: string; x: string }): boolean => /^h[2-4]$/.test(b.t) || (b.t === 'p' && b.x.length < 70 && !/[.:;]$/.test(b.x));
   const extra =
     slug === 'politica-de-privacidade'
-      ? html`<h2 id="cookies">Cookies e medição de audiência</h2><p>Este site usa o Google Analytics apenas se você aceitar no aviso de cookies. Sem o seu consentimento, nenhum cookie de medição é gravado. Você pode mudar a escolha a qualquer momento pelo link “Cookies” no rodapé.</p><h2>Formulários</h2><p>Os dados enviados pelos formulários de contato e assistência (nome, telefone, e-mail, produto e mensagem) são usados exclusivamente para responder à sua solicitação. Para exercer seus direitos previstos na LGPD, escreva para ${company.emails.vendas}.</p>`
+      ? html`<h2 id="cookies">Cookies e medição de audiência</h2><p>Este site usa o Google Analytics para medir visitas e melhorar o conteúdo. A medição começa quando você entra no site. Se você tocar em “Não quero” no aviso de cookies, a medição é interrompida, os cookies de medição são apagados e não voltamos a carregá-la nas próximas visitas. A escolha fica guardada por 12 meses; para mudá-la, limpe os dados do site no seu navegador.</p><h2>Formulários</h2><p>Os dados enviados pelos formulários de contato e assistência (nome, telefone, e-mail, produto e mensagem) são usados exclusivamente para responder à sua solicitação. Para exercer seus direitos previstos na LGPD, escreva para ${company.emails.vendas}.</p>`
       : html``;
   return {
     meta: { path, title, description, og: o.og, crumbs, schema: [webPage('WebPage', path, title, description)], modules: [] },

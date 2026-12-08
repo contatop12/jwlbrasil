@@ -2717,36 +2717,66 @@ main:focus {
   height: 26px;
 }
 
-/* consentimento */
+/* consentimento: barra compacta no rodapé; o botão do WhatsApp sobe enquanto ela estiver aberta */
 .consent {
   position: fixed;
-  left: 16px;
-  bottom: 16px;
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 60;
-  max-width: 420px;
-  padding: 18px;
-  border-radius: var(--r);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
+  padding: 12px var(--pad);
   background: var(--white);
   color: var(--ink);
-  box-shadow: 0 18px 48px -12px rgba(0, 0, 0, 0.45);
-  font-size: 0.93rem;
+  box-shadow: 0 -8px 28px -10px rgba(0, 0, 0, 0.4);
+  font-size: 0.88rem;
+  line-height: 1.4;
 }
 .consent[hidden] {
   display: none;
 }
 .consent p {
-  margin-bottom: 12px;
+  margin: 0;
+  max-width: 62ch;
+}
+.consent p a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 .consent__btns {
   display: flex;
-  gap: 8px;
-  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+.consent__no {
+  min-height: 44px;
+  padding: 0 8px;
+  background: none;
+  border: 0;
+  color: var(--mute);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+.consent__no:hover {
+  color: var(--ink);
+}
+.consent__no:focus-visible {
+  outline: 2px solid var(--red-ink);
+  outline-offset: 2px;
+}
+.has-consent .wa-float {
+  bottom: calc(var(--consent-h, 0px) + 12px);
 }
 @media (max-width: 520px) {
   .consent {
-    left: 8px;
-    right: 8px;
-    bottom: 80px;
+    justify-content: space-between;
   }
 }
 

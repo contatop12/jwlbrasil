@@ -3,15 +3,49 @@ import { captureAttribution } from './attribution.ts';
 
 const GTAG = 'GT-P84MMDT';
 
-const loadAnalytics = (): void => {
-  if ((window as unknown as { __gtag?: boolean }).__gtag) return;
-  (window as unknown as { __gtag?: boolean }).__gtag = true;
-  const w = window as unknown as { dataLayer: unknown[]; gtag: (...a: unknown[]) => void };
+type Gtag = (...a: unknown[]) => void;
+const KEY = 'jwl-consent';
+const TRACK_COOKIES = /^(_ga.*|_gid|_gat.*|_gcl_.*|_fbp|_fbc|_clck|_clsk)$/;
+
+/** Lê a escolha guardada ("yes" ou "no"); vale 12 meses (localStorage, com o cookie próprio como reserva). */
+const readChoice = (): 'yes' | 'no' | null => {
+  const raw = store.get(KEY) ?? document.cookie.split('; ').find((c) => c.startsWith(`${KEY}=`))?.slice(KEY.length + 1) ?? null;
+  const [v, until] = (raw ?? '').split('|');
+  if ((v !== 'yes' && v !== 'no') || Number(until) < Date.now()) return null;
+  return v;
+};
+
+const saveChoice = (v: 'yes' | 'no'): void => {
+  const until = Date.now() + 365 * 864e5;
+  store.set(KEY, `${v}|${until}`);
+  document.cookie = `${KEY}=${v}|${until}; max-age=${365 * 86400}; path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
+};
+
+/** Apaga os cookies de medição no domínio atual e no domínio pai. */
+const clearTrackingCookies = (): void => {
+  const parts = location.hostname.split('.');
+  const hosts = [location.hostname, ...parts.slice(1, -1).map((_, i) => parts.slice(i + 1).join('.'))].filter((h) => h.includes('.'));
+  for (const c of document.cookie.split('; ')) {
+    const name = c.split('=')[0]!;
+    if (!TRACK_COOKIES.test(name)) continue;
+    const base = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+    document.cookie = base;
+    for (const h of hosts) document.cookie = `${base}; domain=${h}`;
+  }
+};
+
+/** Medição roda desde o primeiro carregamento (consentimento padrão "granted"); quem já recusou entra com tudo "denied". */
+const loadAnalytics = (denied: boolean): void => {
+  const w = window as unknown as { dataLayer: unknown[]; gtag: Gtag; __gtag?: boolean };
+  if (w.__gtag) return;
+  w.__gtag = true;
   w.dataLayer = w.dataLayer || [];
   w.gtag = function gtag() {
     // eslint-disable-next-line prefer-rest-params
     w.dataLayer.push(arguments);
   };
+  const v = denied ? 'denied' : 'granted';
+  w.gtag('consent', 'default', { ad_storage: v, analytics_storage: v, ad_user_data: v, ad_personalization: v });
   w.gtag('js', new Date());
   w.gtag('config', GTAG, { anonymize_ip: true });
   const s = document.createElement('script');
@@ -20,28 +54,36 @@ const loadAnalytics = (): void => {
   document.head.append(s);
 };
 
+const revokeTracking = (): void => {
+  const w = window as unknown as { gtag?: Gtag; fbq?: Gtag; clarity?: Gtag };
+  w.gtag?.('consent', 'update', { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  w.fbq?.('consent', 'revoke');
+  w.clarity?.('consent', false);
+  clearTrackingCookies();
+};
+
 const consent = (): void => {
+  const choice = readChoice();
+  if (choice !== 'no') loadAnalytics(false);
   const box = $('[data-consent]');
   if (!box) return;
-  const choice = store.get('jwl-consent');
-  if (choice === 'yes') {
-    // carrega depois da primeira interação para não pesar no carregamento
-    const go = (): void => loadAnalytics();
-    ['pointerdown', 'keydown', 'scroll'].forEach((e) => addEventListener(e, go, { once: true, passive: true }));
-    setTimeout(go, 6000);
-  } else if (choice !== 'no') {
-    setTimeout(() => (box.hidden = false), 1200);
-  }
+  const fit = (): void => document.documentElement.style.setProperty('--consent-h', box.hidden ? '0px' : `${box.offsetHeight}px`);
+  const show = (on: boolean): void => {
+    box.hidden = !on;
+    document.body.classList.toggle('has-consent', on);
+    fit();
+  };
+  if (!choice) show(true);
+  addEventListener('resize', fit, { passive: true });
   $('[data-consent-yes]', box)?.addEventListener('click', () => {
-    store.set('jwl-consent', 'yes');
-    box.hidden = true;
-    loadAnalytics();
+    saveChoice('yes');
+    show(false);
   });
   $('[data-consent-no]', box)?.addEventListener('click', () => {
-    store.set('jwl-consent', 'no');
-    box.hidden = true;
+    saveChoice('no');
+    revokeTracking();
+    show(false);
   });
-  $$('[data-consent-open]').forEach((b) => b.addEventListener('click', () => (box.hidden = false)));
 };
 
 const header = (): void => {

@@ -164,14 +164,14 @@ const footer = (): Safe => html`<footer class="ftr">
   </div>
   <div class="ftr__bottom wrap">
     <p>© ${new Date().getFullYear()} JWL Brasil — ${company.legalName}. Todos os direitos reservados.</p>
-    <p><a href="/politica-de-privacidade/">Política de privacidade</a> <a href="/termos-de-uso/">Termos de uso</a> <button type="button" class="linklike" data-consent-open>Cookies</button></p>
+    <p><a href="/politica-de-privacidade/">Política de privacidade</a> <a href="/termos-de-uso/">Termos de uso</a></p>
     <p class="ftr__dev">Desenvolvido por <a href="https://p12digital.com.br/" rel="noopener" target="_blank">P12 Digital</a></p>
   </div>
 </footer>
 <a class="wa-float" href="${waLink('Olá! Vim do site da JWL e preciso de suporte técnico.')}" rel="noopener" target="_blank" aria-label="Suporte técnico no WhatsApp">${icon('whatsapp')}<span>Suporte</span></a>
-<div class="consent" data-consent hidden role="region" aria-label="Preferências de cookies">
-  <p>Usamos cookies do Google Analytics para medir visitas e melhorar o site, só com a sua permissão. <a href="/politica-de-privacidade/#cookies">Saiba mais</a>.</p>
-  <div class="consent__btns"><button type="button" class="btn btn--ghost btn--sm" data-consent-no>Recusar</button><button type="button" class="btn btn--red btn--sm" data-consent-yes>Aceitar</button></div>
+<div class="consent" data-consent hidden role="region" aria-label="Aviso de cookies">
+  <p>Usamos cookies para melhorar sua experiência e medir o desempenho do site. <a href="/politica-de-privacidade/#cookies">Política de privacidade</a>.</p>
+  <div class="consent__btns"><button type="button" class="consent__no" data-consent-no>Não quero</button><button type="button" class="btn btn--red btn--sm" data-consent-yes>Entendi</button></div>
 </div>`;
 
 export const breadcrumbs = (crumbs: Crumb[]): Safe => html`<nav class="crumbs" aria-label="Você está em"><ol>${crumbs.map((c, i) =>
