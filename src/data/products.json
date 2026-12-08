@@ -1,0 +1,3054 @@
+[
+ {
+  "slug": "hmx-16",
+  "legacySlug": null,
+  "name": "HMX-16",
+  "sku": "HMX-16",
+  "category": "mesa-de-som",
+  "tagline": "Mesa de som de 16 canais",
+  "specs": [
+   {
+    "title": "Recursos",
+    "items": [
+     {
+      "text": "16 Entradas P10/XLR Combo"
+     },
+     {
+      "text": "Equalizador de 3 bandas"
+     },
+     {
+      "text": "Equalizador gráfico de 7 bandas"
+     },
+     {
+      "text": "Chip de redução de ruído integrado"
+     },
+     {
+      "text": "256 ajustes de efeito de reverb"
+     },
+     {
+      "text": "Bluetooth"
+     },
+     {
+      "text": "Entrada USB"
+     }
+    ]
+   },
+   {
+    "title": "Parâmetros técnicos",
+    "items": [
+     {
+      "label": "Phantom Power",
+      "value": "48V"
+     },
+     {
+      "label": "Relação sinal-ruído",
+      "value": ">90dB"
+     },
+     {
+      "label": "LF",
+      "value": "80Hz~15dB"
+     },
+     {
+      "label": "MF",
+      "value": "2,5kHz~15dB"
+     },
+     {
+      "label": "HF",
+      "value": "12kHz~15dB"
+     },
+     {
+      "label": "THD",
+      "value": "0,02%"
+     },
+     {
+      "label": "Ganho do microfone",
+      "value": "5dB-55dB"
+     },
+     {
+      "label": "Ganho da saída AUX",
+      "value": "+10dB"
+     },
+     {
+      "label": "Resposta de frequência",
+      "value": "20Hz ~ 20kHz"
+     },
+     {
+      "label": "Saída máxima dos fones de ouvido",
+      "value": "+10dB"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/hmx-16-1.jpg",
+   "produtos/hmx-16-2.jpg",
+   "produtos/hmx-16-3.jpg",
+   "produtos/hmx-16-4.jpg",
+   "produtos/hmx-16-5.jpg",
+   "produtos/hmx-16-6.jpg",
+   "produtos/hmx-16-7.jpg"
+  ],
+  "video": null,
+  "tags": [
+   "16 canais",
+   "HMA PRO AUDIO",
+   "HMX-16",
+   "HMX16",
+   "mesa de som"
+  ],
+  "apiId": 1678
+ },
+ {
+  "slug": "hmx-12",
+  "legacySlug": null,
+  "name": "HMX-12",
+  "sku": "HMX-12",
+  "category": "mesa-de-som",
+  "tagline": "Mesa de som de 12 canais",
+  "specs": [
+   {
+    "title": "Recursos",
+    "items": [
+     {
+      "text": "12 Entradas P10/XLR Combo"
+     },
+     {
+      "text": "Equalizador de 3 bandas"
+     },
+     {
+      "text": "Equalizador gráfico de 7 bandas"
+     },
+     {
+      "text": "Chip de redução de ruído integrado"
+     },
+     {
+      "text": "256 ajustes de efeito de reverb"
+     },
+     {
+      "text": "Bluetooth"
+     },
+     {
+      "text": "Entrada USB"
+     }
+    ]
+   },
+   {
+    "title": "Parâmetros técnicos",
+    "items": [
+     {
+      "label": "Phantom Power",
+      "value": "48V"
+     },
+     {
+      "label": "Relação sinal-ruído",
+      "value": ">90dB"
+     },
+     {
+      "label": "LF",
+      "value": "80Hz~15dB"
+     },
+     {
+      "label": "MF",
+      "value": "2,5kHz~15dB"
+     },
+     {
+      "label": "HF",
+      "value": "12kHz~15dB"
+     },
+     {
+      "label": "THD",
+      "value": "0,02%"
+     },
+     {
+      "label": "Ganho do microfone",
+      "value": "5dB-55dB"
+     },
+     {
+      "label": "Ganho da saída AUX",
+      "value": "+10dB"
+     },
+     {
+      "label": "Resposta de frequência",
+      "value": "20Hz ~ 20kHz"
+     },
+     {
+      "label": "Saída máxima dos fones de ouvido",
+      "value": "+10dB"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/hmx-12-1.jpg",
+   "produtos/hmx-12-2.jpg",
+   "produtos/hmx-12-3.jpg",
+   "produtos/hmx-12-4.jpg",
+   "produtos/hmx-12-5.jpg",
+   "produtos/hmx-12-6.jpg",
+   "produtos/hmx-12-7.jpg"
+  ],
+  "video": null,
+  "tags": [
+   "HMA PRO AUDIO",
+   "hmx-12",
+   "HMX12",
+   "mesa",
+   "mesa de som",
+   "mixer"
+  ],
+  "apiId": 1677
+ },
+ {
+  "slug": "hmx-8",
+  "legacySlug": null,
+  "name": "HMX-8",
+  "sku": "HMX-8",
+  "category": "mesa-de-som",
+  "tagline": "Mesa de som de 8 canais",
+  "specs": [
+   {
+    "title": "Recursos",
+    "items": [
+     {
+      "text": "8 Entradas P10/XLR Combo"
+     },
+     {
+      "text": "Equalizador de 3 bandas"
+     },
+     {
+      "text": "Equalizador gráfico de 7 bandas"
+     },
+     {
+      "text": "Chip de redução de ruído integrado"
+     },
+     {
+      "text": "256 ajustes de efeito de Reverb"
+     },
+     {
+      "text": "Bluetooth"
+     },
+     {
+      "text": "Entrada USB"
+     }
+    ]
+   },
+   {
+    "title": "Parâmetros técnicos",
+    "items": [
+     {
+      "label": "Phantom Power",
+      "value": "48V"
+     },
+     {
+      "label": "Relação Sinal-Ruído",
+      "value": ">90 dB"
+     },
+     {
+      "label": "LF",
+      "value": "80 Hz ~ 15 dB"
+     },
+     {
+      "label": "MF",
+      "value": "2,5 kHz ~ 15 dB"
+     },
+     {
+      "label": "HF",
+      "value": "12 kHz ~ 15 dB"
+     },
+     {
+      "label": "THD",
+      "value": "0,02%"
+     },
+     {
+      "label": "Ganho do microfone",
+      "value": "5 dB-55 dB"
+     },
+     {
+      "label": "Ganho da saída AUX",
+      "value": "+10 dB"
+     },
+     {
+      "label": "Resposta de frequência",
+      "value": "20 Hz ~ 20 kHz"
+     },
+     {
+      "label": "Saída máxima dos fones de ouvido",
+      "value": "+10 dB"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/hmx-8-1.jpg",
+   "produtos/hmx-8-2.jpg",
+   "produtos/hmx-8-3.jpg",
+   "produtos/hmx-8-4.jpg",
+   "produtos/hmx-8-5.jpg",
+   "produtos/hmx-8-6.jpg",
+   "produtos/hmx-8-7.jpg"
+  ],
+  "video": null,
+  "tags": [
+   "8 canais",
+   "HMA PRO AUDIO",
+   "hmx-8",
+   "hmx8",
+   "jwl brasil",
+   "mesa de som",
+   "mixer"
+  ],
+  "apiId": 1676
+ },
+ {
+  "slug": "u-685a",
+  "legacySlug": null,
+  "name": "U-685A",
+  "sku": "U-685A",
+  "category": "microfone-sem-fio",
+  "tagline": "Microfone sem fio UHF multifrequencial — 16 canais automáticos",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "label": "Faixa de frequência",
+      "value": "614 – 694MHz"
+     },
+     {
+      "label": "Método de modulação",
+      "value": "Modulação de frequência FM"
+     },
+     {
+      "label": "Número de canais",
+      "value": "16 canais automáticos de frequência"
+     },
+     {
+      "label": "Estabilidade de frequência",
+      "value": "±0,005%"
+     },
+     {
+      "label": "Faixa dinâmica",
+      "value": ">110dB"
+     },
+     {
+      "label": "Desvio de frequência de pico",
+      "value": "±45kHz"
+     },
+     {
+      "label": "Resposta de Áudio",
+      "value": "60Hz – 18kHz (±3dB)"
+     },
+     {
+      "label": "SNR geral",
+      "value": ">105dB"
+     },
+     {
+      "label": "Distorção global",
+      "value": "<0,5%"
+     }
+    ]
+   },
+   {
+    "title": "Receptor",
+    "items": [
+     {
+      "label": "Modo receptor",
+      "value": "conversão de frequência única para cada antena"
+     },
+     {
+      "label": "Interface da antena",
+      "value": "Fixa"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "12 dB (80dB S/N)"
+     },
+     {
+      "label": "Supressão Espúrio",
+      "value": ">80dB"
+     },
+     {
+      "label": "Saída de áudio",
+      "value": "P10: +4dB (1,25V/5KΩ)"
+     },
+     {
+      "label": "XLR",
+      "value": "+10dB (2.5V) / 600Ω)"
+     },
+     {
+      "label": "Fornecimento de tensão",
+      "value": "DC11-16V (avaliada em 12V)"
+     },
+     {
+      "label": "Corrente",
+      "value": "recepção única: menos de 300mA / recepção dupla, menos de 600mA"
+     }
+    ]
+   },
+   {
+    "title": "Microfone / transmissor",
+    "items": [
+     {
+      "label": "Potência de saída",
+      "value": "10mW"
+     },
+     {
+      "label": "Supressão Espuriosa",
+      "value": "-60dB"
+     },
+     {
+      "label": "Fonte de alimentação",
+      "value": "2 Pilhas AA Corrente: ≤110 mA (HF) <80mA (LF)"
+     },
+     {
+      "label": "Tempo de uso",
+      "value": "4-8 horas"
+     },
+     {
+      "label": "Distância de recebimento",
+      "value": "50 metros para recepção sem barreiras."
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/u-685a-1.jpg",
+   "produtos/u-685a-2.jpg",
+   "produtos/u-685a-3.jpg",
+   "produtos/u-685a-4.jpg",
+   "produtos/u-685a-5.jpg"
+  ],
+  "video": "u-685a",
+  "tags": [
+   "bastao",
+   "duplo",
+   "FREQUENCIA",
+   "hma",
+   "jwl brasil",
+   "microfone sem fio",
+   "MULTIFREQUENCIA",
+   "MULTIFREQUENCIAL",
+   "U-685A"
+  ],
+  "apiId": 1615
+ },
+ {
+  "slug": "hma-802",
+  "legacySlug": null,
+  "name": "HMA-802",
+  "sku": "HMA-802",
+  "category": "microfone-sem-fio",
+  "tagline": "Microfone sem fio UHF — multifrequência, 100 canais",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "label": "Frequencia",
+      "value": "614 – 698 MHz"
+     },
+     {
+      "label": "Faixa ajustável",
+      "value": "64MHz"
+     },
+     {
+      "label": "Espaçamento entre canais",
+      "value": "300kHz"
+     },
+     {
+      "label": "Canais",
+      "value": "100 Canais"
+     },
+     {
+      "label": "Estabilidade de frequencia",
+      "value": "±0,005%"
+     },
+     {
+      "label": "Faixa Dinamica",
+      "value": "100dB"
+     },
+     {
+      "label": "THD",
+      "value": "< 1%"
+     },
+     {
+      "label": "Resposta de Frequencia",
+      "value": "20Hz – 18kHz"
+     },
+     {
+      "label": "Saída de áudio",
+      "value": "0-800mV"
+     },
+     {
+      "label": "Distância de trabalho",
+      "value": "50-100m sem barreiras"
+     }
+    ]
+   },
+   {
+    "title": "Receptor",
+    "items": [
+     {
+      "label": "Tensão de alimentação",
+      "value": "AC 110/220V"
+     },
+     {
+      "label": "Tensão de saída do Receptor",
+      "value": "DC 12V/1A"
+     },
+     {
+      "label": "Consumo de energia",
+      "value": "1,5W"
+     },
+     {
+      "label": "SNR (Relação Sinal-Ruído)",
+      "value": "> 98dB"
+     },
+     {
+      "label": "T.H.D",
+      "value": "> 80dB"
+     },
+     {
+      "label": "Proporção de proximidade",
+      "value": "> 80dB"
+     },
+     {
+      "label": "Recebendo sensibilidade",
+      "value": "> 100dB"
+     }
+    ]
+   },
+   {
+    "title": "Microfone / transmissor",
+    "items": [
+     {
+      "label": "Potência de transmissão",
+      "value": "12dB"
+     },
+     {
+      "label": "Tipo de Modulação",
+      "value": "FM"
+     },
+     {
+      "label": "Microfone",
+      "value": "Dinâmico / Cardioide"
+     },
+     {
+      "label": "Harmônico mais alto",
+      "value": "Principal < 40dB"
+     },
+     {
+      "label": "Tensão de alimentação",
+      "value": "3V x 2 Pilhas AA"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/hma-802-1.jpg",
+   "produtos/hma-802-2.jpg",
+   "produtos/hma-802-3.jpg",
+   "produtos/hma-802-4.jpg",
+   "produtos/hma-802-5.jpg",
+   "produtos/hma-802-6.jpg",
+   "produtos/hma-802-7.jpg"
+  ],
+  "video": "hma-802",
+  "tags": [
+   "bastao",
+   "duplo",
+   "HMA PRO AUDIO",
+   "jwl brasil",
+   "microfone",
+   "MULTIFREQUENCIA",
+   "MULTIFREQUENCIAL",
+   "SEM FIO",
+   "uhf"
+  ],
+  "apiId": 1592
+ },
+ {
+  "slug": "hma-202",
+  "legacySlug": null,
+  "name": "HMA-202",
+  "sku": "HMA-202",
+  "category": "microfone-sem-fio",
+  "tagline": "Microfone sem fio UHF — multifrequência, 100 canais",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "label": "Frequencia",
+      "value": "614 – 698 MHz"
+     },
+     {
+      "label": "Faixa ajustável",
+      "value": "64MHz"
+     },
+     {
+      "label": "Espaçamento entre canais",
+      "value": "300kHz"
+     },
+     {
+      "label": "Canais",
+      "value": "100 Canais"
+     },
+     {
+      "label": "Estabilidade de frequencia",
+      "value": "±0,005%"
+     },
+     {
+      "label": "Faixa Dinamica",
+      "value": "100dB"
+     },
+     {
+      "label": "THD",
+      "value": "< 1%"
+     },
+     {
+      "label": "Resposta de Frequencia",
+      "value": "20Hz – 18kHz"
+     },
+     {
+      "label": "Saída de áudio",
+      "value": "0-800mV"
+     },
+     {
+      "label": "Distância de trabalho",
+      "value": "50m sem barreiras"
+     }
+    ]
+   },
+   {
+    "title": "Receptor",
+    "items": [
+     {
+      "label": "Tensão de alimentação",
+      "value": "AC 110/220V"
+     },
+     {
+      "label": "Tensão de saída do Receptor",
+      "value": "DC 12V/1A"
+     },
+     {
+      "label": "Consumo de energia",
+      "value": "1,5W"
+     },
+     {
+      "label": "SNR (Relação Sinal-Ruído)",
+      "value": "> 98dB"
+     },
+     {
+      "label": "T.H.D",
+      "value": "> 80dB"
+     },
+     {
+      "label": "Proporção de proximidade",
+      "value": "> 80dB"
+     },
+     {
+      "label": "Recebendo sensibilidade",
+      "value": "> 100dB"
+     }
+    ]
+   },
+   {
+    "title": "Microfone / transmissor",
+    "items": [
+     {
+      "label": "Potência de transmissão",
+      "value": "12dB"
+     },
+     {
+      "label": "Tipo de Modulação",
+      "value": "FM"
+     },
+     {
+      "label": "Microfone",
+      "value": "Dinâmico / Cardióide"
+     },
+     {
+      "label": "Harmônico mais alto",
+      "value": "Principal < 40dB"
+     },
+     {
+      "label": "Tensão de alimentação",
+      "value": "3V x 2 Pilhas AA"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/hma-202-1.jpg",
+   "produtos/hma-202-2.jpg",
+   "produtos/hma-202-3.jpg",
+   "produtos/hma-202-4.jpg",
+   "produtos/hma-202-5.jpg",
+   "produtos/hma-202-6.jpg"
+  ],
+  "video": "hma-202",
+  "tags": [
+   "bastao",
+   "DIGITAL",
+   "duplo",
+   "microfone",
+   "MULTIFREQUECIA",
+   "MULTIFREQUENCIAL",
+   "SEM FIO",
+   "uhf"
+  ],
+  "apiId": 1595
+ },
+ {
+  "slug": "hma-501",
+  "legacySlug": null,
+  "name": "HMA-501",
+  "sku": "HMA-501",
+  "category": "transmisor-sem-fio",
+  "tagline": "Transmissor sem fio XLR",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "label": "Faixa de frequência",
+      "value": "614-698MHz"
+     },
+     {
+      "label": "Canal ajustável",
+      "value": "16 frequências"
+     },
+     {
+      "label": "Intervalo de canal",
+      "value": "0,5 – 2,5MHz"
+     },
+     {
+      "label": "Modo de modulação",
+      "value": "DQPSK"
+     },
+     {
+      "label": "Estabilidade de frequência",
+      "value": "±3PPM"
+     },
+     {
+      "label": "Resposta de frequência",
+      "value": "40Hz-20kHz"
+     },
+     {
+      "label": "Faixa de trabalho",
+      "value": "30m"
+     },
+     {
+      "label": "Alimentação",
+      "value": "Bateria de lítio integrada de 3,7V/1000mAh"
+     },
+     {
+      "label": "Tempo de uso",
+      "value": "6-8 horas"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/hma-501-1.jpg",
+   "produtos/hma-501-2.jpg",
+   "produtos/hma-501-3.jpg"
+  ],
+  "video": null,
+  "tags": [
+   "hma",
+   "hma-501",
+   "instrumentos",
+   "jwl brasil",
+   "microfone",
+   "P10",
+   "pro audio",
+   "transmissor",
+   "uhf",
+   "XLR"
+  ],
+  "apiId": 1588
+ },
+ {
+  "slug": "u-685",
+  "legacySlug": null,
+  "name": "U-685",
+  "sku": "U-685",
+  "category": "microfone-sem-fio",
+  "tagline": "Microfone sem fio UHF profissional — multifrequencial",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "label": "Faixa de RF",
+      "value": "614 – 694MHz"
+     },
+     {
+      "label": "Método de modulação",
+      "value": "Modulação de frequência FM"
+     },
+     {
+      "label": "Número de canais",
+      "value": "16 canais ajustáveis de frequência IF"
+     },
+     {
+      "label": "Estabilidade de frequência",
+      "value": "±0,005%"
+     },
+     {
+      "label": "Faixa dinâmica",
+      "value": ">110dB"
+     },
+     {
+      "label": "Desvio de frequência de pico",
+      "value": "±45kHz"
+     },
+     {
+      "label": "Resposta de Áudio",
+      "value": "60Hz – 18kHz (±3dB)"
+     },
+     {
+      "label": "SNR Geral",
+      "value": ">105dB"
+     },
+     {
+      "label": "Distorção global",
+      "value": "<0,5%"
+     }
+    ]
+   },
+   {
+    "title": "Receptor",
+    "items": [
+     {
+      "label": "Modo receptor",
+      "value": "conversão de frequência única para cada antena"
+     },
+     {
+      "label": "Frequência IF",
+      "value": "10 IF: 110MHz, 20 IF: 10,7MHz"
+     },
+     {
+      "label": "Interface da antena",
+      "value": "Fixa"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "12B (80dB S/N)"
+     },
+     {
+      "label": "Limiar de Squelch",
+      "value": "0-40dB"
+     },
+     {
+      "label": "Supressão Espúrio",
+      "value": ">80dB"
+     },
+     {
+      "label": "Saída de áudio",
+      "value": "P10: +4dB (1,25V/5KΩ)"
+     },
+     {
+      "label": "XLR",
+      "value": "+10dB (2.5V) / 600Ω)"
+     },
+     {
+      "label": "Fornecimento de tensão",
+      "value": "DC11-16V (avaliada em 12V)"
+     },
+     {
+      "label": "Corrente",
+      "value": "recepção única: menos de 300mA recepção dupla, menos de 600mA"
+     }
+    ]
+   },
+   {
+    "title": "Microfone / transmissor",
+    "items": [
+     {
+      "label": "Potência de saída",
+      "value": "10mW"
+     },
+     {
+      "label": "Supressão Espuriosa",
+      "value": "-60dB"
+     },
+     {
+      "label": "Fonte de alimentação",
+      "value": "2 Pilhas AA"
+     },
+     {
+      "label": "Corrente",
+      "value": "≤110 mA (HF) <80mA (LF)"
+     },
+     {
+      "label": "Tempo de uso",
+      "value": "4-8 horas"
+     },
+     {
+      "label": "Distância de recebimento",
+      "value": "50 metros para recepção sem barreiras."
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/u-685-1.jpg",
+   "produtos/u-685-2.jpg",
+   "produtos/u-685-3.jpg",
+   "produtos/u-685-4.jpg",
+   "produtos/u-685-5.jpg",
+   "produtos/u-685-6.jpg"
+  ],
+  "video": "u-685",
+  "tags": [
+   "jwl brasil",
+   "microfone sem fio",
+   "profissional",
+   "XLR"
+  ],
+  "apiId": 1425
+ },
+ {
+  "slug": "sm-57",
+  "legacySlug": null,
+  "name": "SM-57",
+  "sku": "SM-57",
+  "category": "microfone-com-fio",
+  "tagline": "Microfone dinâmico profissional — SM-57",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "Microfone Dinâmico"
+     },
+     {
+      "label": "Diretividade",
+      "value": "Unidirecional"
+     },
+     {
+      "label": "Frequência de Resposta",
+      "value": "60Hz~14kHz"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "-50.5dB"
+     },
+     {
+      "label": "Impedância",
+      "value": "600 Ohms ± 30% (a 1 kHz)"
+     },
+     {
+      "label": "Cabo",
+      "value": "P10/ XLR"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/sm-57-1.jpg",
+   "produtos/sm-57-2.jpg"
+  ],
+  "video": null,
+  "tags": [
+   "Com fio",
+   "jwl brasil",
+   "microfone",
+   "microfone com fio",
+   "profissional",
+   "SM-57"
+  ],
+  "apiId": 1381
+ },
+ {
+  "slug": "cm-900",
+  "legacySlug": null,
+  "name": "CM-900",
+  "sku": "CM-900",
+  "category": "microfone-com-fio",
+  "tagline": "Microfone profissional dinâmico",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "Microfone Dinâmico"
+     },
+     {
+      "label": "Impedância de saída",
+      "value": "500 Ohms"
+     },
+     {
+      "text": "Com chave liga e desliga"
+     },
+     {
+      "label": "Diretividade",
+      "value": "Unidirecional"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "-74dB ± 3dB"
+     },
+     {
+      "label": "Resposta de frequência",
+      "value": "100Hz~10kHz"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/cm-900-1.jpg",
+   "produtos/cm-900-2.jpg",
+   "produtos/cm-900-3.jpg"
+  ],
+  "video": null,
+  "tags": [
+   "cm-900",
+   "com chave",
+   "Com fio",
+   "jwl brasil",
+   "microfone"
+  ],
+  "apiId": 1380
+ },
+ {
+  "slug": "ji-44-interface-de-audio",
+  "legacySlug": null,
+  "name": "JI-44",
+  "sku": "JI-44",
+  "category": "interface-de-audio",
+  "tagline": "Interface de áudio de 4 canais",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "label": "Conectividade",
+      "value": "USB-C"
+     },
+     {
+      "label": "Portas",
+      "value": "USB 2.0/3.0"
+     },
+     {
+      "label": "Drive",
+      "value": "Plug in Play"
+     },
+     {
+      "label": "CE/S Simultâneos",
+      "value": "4×4"
+     },
+     {
+      "label": "Resolução A/D",
+      "value": "24 Bits / 192kHz"
+     },
+     {
+      "label": "Chave de Impedância",
+      "value": "Hi-z"
+     },
+     {
+      "label": "Pré Amplificadores",
+      "value": "2"
+     },
+     {
+      "label": "Phantom Power",
+      "value": "Sim"
+     },
+     {
+      "label": "Entrada p/ Instrumentos",
+      "value": "4"
+     },
+     {
+      "label": "Entrada p/ microfones",
+      "value": "4"
+     },
+     {
+      "label": "Entrada de Linha",
+      "value": "4"
+     },
+     {
+      "label": "Saídas analógicas",
+      "value": "5"
+     },
+     {
+      "label": "Saídas de Fone de Ouvido",
+      "value": "2"
+     },
+     {
+      "label": "Volume de Fone",
+      "value": "2"
+     },
+     {
+      "label": "Volume de Entrada",
+      "value": "4"
+     },
+     {
+      "label": "Volume geral",
+      "value": "1"
+     },
+     {
+      "label": "MIX/DAW",
+      "value": "1"
+     },
+     {
+      "label": "Chave Loopback",
+      "value": "1"
+     },
+     {
+      "label": "Chave Monitor",
+      "value": "1"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/ji-44-interface-de-audio-1.jpg",
+   "produtos/ji-44-interface-de-audio-2.jpg"
+  ],
+  "video": null,
+  "tags": [
+   "all black",
+   "audio",
+   "interface",
+   "ji44",
+   "multcanal"
+  ],
+  "apiId": 1385
+ },
+ {
+  "slug": "ji-22-interface-de-audio",
+  "legacySlug": null,
+  "name": "JI-22",
+  "sku": "JI-22",
+  "category": "interface-de-audio",
+  "tagline": "Interface de áudio de 2 canais",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "label": "Conectividade",
+      "value": "USB-C"
+     },
+     {
+      "label": "Portas",
+      "value": "USB 2.0/3.0"
+     },
+     {
+      "label": "Drive",
+      "value": "Plug in Play"
+     },
+     {
+      "label": "CE/S Simultâneos",
+      "value": "2×2"
+     },
+     {
+      "label": "Resolução A/D",
+      "value": "24 Bits / 192kHz"
+     },
+     {
+      "label": "Chave de Impedância",
+      "value": "Hi-z"
+     },
+     {
+      "label": "Pré Amplificadores",
+      "value": "2"
+     },
+     {
+      "label": "Phantom Power",
+      "value": "2"
+     },
+     {
+      "label": "Entrada p/ Instrumentos",
+      "value": "2"
+     },
+     {
+      "label": "Entrada p/ microfones",
+      "value": "2"
+     },
+     {
+      "label": "Entrada de Linha",
+      "value": "2"
+     },
+     {
+      "label": "Saídas analógicas",
+      "value": "3"
+     },
+     {
+      "label": "Saídas de Fone de Ouvido",
+      "value": "1"
+     },
+     {
+      "label": "Volume de Fone",
+      "value": "1"
+     },
+     {
+      "label": "Volume de Entrada",
+      "value": "2"
+     },
+     {
+      "label": "Volume geral",
+      "value": "1"
+     },
+     {
+      "label": "MIX/DAW",
+      "value": "1"
+     },
+     {
+      "label": "Chave Loopback",
+      "value": "1"
+     },
+     {
+      "label": "Chave Monitor",
+      "value": "1"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/ji-22-interface-de-audio-1.jpg",
+   "produtos/ji-22-interface-de-audio-2.jpg",
+   "produtos/ji-22-interface-de-audio-3.jpg"
+  ],
+  "video": null,
+  "tags": [
+   "all red",
+   "interface",
+   "interface audio",
+   "ji22",
+   "jwl brasil"
+  ],
+  "apiId": 1384
+ },
+ {
+  "slug": "mi-200",
+  "legacySlug": null,
+  "name": "MI-200",
+  "sku": "MI-200",
+  "category": "microfone-com-fio",
+  "tagline": "Microfone dinâmico profissional com chave — MI-200",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "Microfone Dinâmico"
+     },
+     {
+      "label": "Diretividade",
+      "value": "Unidirecional"
+     },
+     {
+      "text": "Com Chave liga e desliga"
+     },
+     {
+      "label": "Frequência de Resposta",
+      "value": "50Hz~13kHz"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "-47.8dB ±3dB"
+     },
+     {
+      "label": "Impedância",
+      "value": "600Ω±20% at 1kHz"
+     },
+     {
+      "label": "Cabo",
+      "value": "P10/ XLR"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/mi-200-1.jpg",
+   "produtos/mi-200-2.jpg"
+  ],
+  "video": null,
+  "tags": [
+   "com chave",
+   "Com fio",
+   "jwl brasil",
+   "microfone",
+   "microfone com fio",
+   "profissional"
+  ],
+  "apiId": 1383
+ },
+ {
+  "slug": "bt-58a",
+  "legacySlug": null,
+  "name": "BT-58A",
+  "sku": "BT-58A",
+  "category": "microfone-com-fio",
+  "tagline": "Microfone dinâmico profissional — BT-58A",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "Microfone Dinâmico"
+     },
+     {
+      "label": "Diretividade",
+      "value": "Unidirecional"
+     },
+     {
+      "label": "Frequência de Resposta",
+      "value": "50hz-15kHz"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "-52.4dB"
+     },
+     {
+      "label": "Impedância",
+      "value": "600 Ohms ± 30% (a 1 kHz)"
+     },
+     {
+      "label": "Cabo",
+      "value": "P10/ XLR"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/bt-58a-1.png",
+   "produtos/bt-58a-2.png",
+   "produtos/bt-58a-3.png",
+   "produtos/bt-58a-4.png"
+  ],
+  "video": null,
+  "tags": [
+   "bt58a",
+   "jwl brasil",
+   "microfone",
+   "microfone com fio",
+   "profissional",
+   "sem chave"
+  ],
+  "apiId": 1034
+ },
+ {
+  "slug": "bt-57a",
+  "legacySlug": null,
+  "name": "BT-57A",
+  "sku": "BT-57A",
+  "category": "microfone-com-fio",
+  "tagline": "Microfone dinâmico profissional — BT-57A",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "Microfone Dinâmico"
+     },
+     {
+      "label": "Diretividade",
+      "value": "Unidirecional"
+     },
+     {
+      "label": "Frequência de Resposta",
+      "value": "50hz-15kHz"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "-52.4dB"
+     },
+     {
+      "label": "Impedância",
+      "value": "600 Ohms ± 30% (a 1 kHz)"
+     },
+     {
+      "label": "Cabo",
+      "value": "P10/ XLR"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/bt-57a-1.png",
+   "produtos/bt-57a-2.png",
+   "produtos/bt-57a-3.png",
+   "produtos/bt-57a-4.png"
+  ],
+  "video": null,
+  "tags": [
+   "BT-57A",
+   "Com fio",
+   "jwl brasil",
+   "microfone"
+  ],
+  "apiId": 1029
+ },
+ {
+  "slug": "mi-58",
+  "legacySlug": null,
+  "name": "MI-58",
+  "sku": "MI-58",
+  "category": "microfone-com-fio",
+  "tagline": "Microfone dinâmico profissional — MI-58",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "Microfone Dinâmico"
+     },
+     {
+      "label": "Diretividade",
+      "value": "Unidirecional"
+     },
+     {
+      "text": "Com chave liga e desliga"
+     },
+     {
+      "label": "Frequência de Resposta",
+      "value": "50hz-15kHz"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "-52.5dB"
+     },
+     {
+      "label": "Impedância",
+      "value": "600 Ohms ± 30% (a 1 kHz)"
+     },
+     {
+      "label": "Cabo",
+      "value": "P10/ XLR"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/mi-58-1.png",
+   "produtos/mi-58-2.png",
+   "produtos/mi-58-3.png",
+   "produtos/mi-58-4.png"
+  ],
+  "video": null,
+  "tags": [
+   "jwl brasil",
+   "MI-58",
+   "microfone",
+   "som",
+   "U-8017H"
+  ],
+  "apiId": 1022
+ },
+ {
+  "slug": "mi-01",
+  "legacySlug": null,
+  "name": "MI-01",
+  "sku": "MI-01",
+  "category": "microfone-com-fio",
+  "tagline": "Microfone dinâmico profissional — MI-01",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "Microfone Dinâmico"
+     },
+     {
+      "label": "Diretividade",
+      "value": "Unidirecional"
+     },
+     {
+      "text": "Com chave liga e desliga"
+     },
+     {
+      "label": "Resposta de frequência",
+      "value": "50hz-15kHz"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "-52.4dB"
+     },
+     {
+      "label": "Impedância",
+      "value": "600 Ohms ± 30% (a 1 kHz)"
+     },
+     {
+      "label": "Cabo",
+      "value": "P10/ XLR"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/mi-01-1.png",
+   "produtos/mi-01-2.png",
+   "produtos/mi-01-3.png",
+   "produtos/mi-01-4.png"
+  ],
+  "video": null,
+  "tags": [
+   "com chave",
+   "jwl brasil",
+   "mi-01",
+   "microfone",
+   "microfone com fio",
+   "profissional"
+  ],
+  "apiId": 1016
+ },
+ {
+  "slug": "xlr-macho-1006-ae",
+  "legacySlug": null,
+  "name": "XLR macho 1006 AE",
+  "sku": "XLR MACHO 1006 AE",
+  "category": "acessorios",
+  "tagline": "Plug XLR macho para microfones e instrumentos",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "PLUG XLR DE BORRACHA"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/xlr-macho-1006-ae-1.png"
+  ],
+  "video": null,
+  "tags": [
+   "instrumentos",
+   "jwl brasil",
+   "MACHO",
+   "microfone",
+   "plug",
+   "XLR"
+  ],
+  "apiId": 74
+ },
+ {
+  "slug": "xlr-femea-1005-ae",
+  "legacySlug": null,
+  "name": "XLR fêmea 1005 AE",
+  "sku": "XLR FÊMEA 1005 AE",
+  "category": "acessorios",
+  "tagline": "Plug XLR fêmea para microfones e instrumentos",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "PLUG XLR DE BORRACHA"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/xlr-femea-1005-ae-1.png"
+  ],
+  "video": null,
+  "tags": [
+   "femea",
+   "instrumentos",
+   "jwl brasil",
+   "microfone",
+   "plug",
+   "XLR"
+  ],
+  "apiId": 73
+ },
+ {
+  "slug": "ib-01",
+  "legacySlug": null,
+  "name": "IB-01",
+  "sku": "IB-01",
+  "category": "microfone-com-fio",
+  "tagline": "Microfone headset com conector mini XLR",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "Microfone Headset para sistema de microfone sem fio com mini XLR 3 pinos."
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/ib-01-1.png",
+   "produtos/ib-01-2.png",
+   "produtos/ib-01-3.jpg"
+  ],
+  "video": null,
+  "tags": [
+   "HEADSET",
+   "IB01",
+   "jwl brasil",
+   "microfone",
+   "XRL"
+  ],
+  "apiId": 51
+ },
+ {
+  "slug": "xlr-femea-1001",
+  "legacySlug": null,
+  "name": "XLR fêmea 1001",
+  "sku": "XLR FÊMEA 1001",
+  "category": "acessorios",
+  "tagline": "Plug XLR fêmea para microfones e instrumentos",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "PLUG XLR METAL/ BORRACHA"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/xlr-femea-1001-1.png"
+  ],
+  "video": null,
+  "tags": [
+   "femea",
+   "instrumentos",
+   "jwl brasil",
+   "microfone",
+   "plug",
+   "XLR"
+  ],
+  "apiId": 71
+ },
+ {
+  "slug": "ba-58s",
+  "legacySlug": "ba-58s-copia",
+  "name": "BA-58S",
+  "sku": "BA-58S-1",
+  "category": "microfone-com-fio",
+  "tagline": "Microfone dinâmico profissional — BA-58S",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "Microfone Dinâmico"
+     },
+     {
+      "label": "Diretividade",
+      "value": "Unidirecional"
+     },
+     {
+      "text": "Com chave liga e desliga"
+     },
+     {
+      "label": "Frequência de Resposta",
+      "value": "70Hz – 13kHz"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "-74dB ± 3dB (a 1 kHz)"
+     },
+     {
+      "label": "Impedância",
+      "value": "600 Ohms ± 30% (a 1 kHz)"
+     },
+     {
+      "label": "Cabo",
+      "value": "P10/ XLR"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/ba-58s-1.png"
+  ],
+  "video": null,
+  "tags": [
+   "BA58S",
+   "com chave",
+   "jwl brasil",
+   "microfone com fio"
+  ],
+  "apiId": 909
+ },
+ {
+  "slug": "globo-ba-30",
+  "legacySlug": null,
+  "name": "Globo BA-30",
+  "sku": "GLOBO BA-30",
+  "category": "acessorios",
+  "tagline": "Globo para microfone sem fio BA-30",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "GLOBO DE AÇO PARA MICROFONE JWL"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/globo-ba-30-1.png",
+   "produtos/globo-ba-30-2.png",
+   "produtos/globo-ba-30-3.png",
+   "produtos/globo-ba-30-4.png"
+  ],
+  "video": null,
+  "tags": [
+   "acessorios",
+   "globo",
+   "jwl brasil",
+   "microfone com fio"
+  ],
+  "apiId": 92
+ },
+ {
+  "slug": "copo-u-585",
+  "legacySlug": null,
+  "name": "Copo U-585",
+  "sku": "COPO PARA MICROFONE JWL",
+  "category": "acessorios",
+  "tagline": "Copo de pilhas colorido para o microfone U-585",
+  "specs": [
+   {
+    "title": "Cores disponíveis",
+    "items": [
+     {
+      "text": "AZUL"
+     },
+     {
+      "text": "LARANJA"
+     },
+     {
+      "text": "AMARELO"
+     },
+     {
+      "text": "VERDE"
+     },
+     {
+      "text": "VERMELHO"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/copo-u-585-1.png",
+   "produtos/copo-u-585-2.png"
+  ],
+  "video": null,
+  "tags": [
+   "acessorios",
+   "copo",
+   "jwl brasil",
+   "microfone sem fio",
+   "pilha"
+  ],
+  "apiId": 66
+ },
+ {
+  "slug": "globo-tk-20",
+  "legacySlug": null,
+  "name": "Globo U-585",
+  "sku": "GLOBO TK-20",
+  "category": "acessorios",
+  "tagline": "Globo para microfone U-585 / U-8017 / U-8017X",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "GLOBO DE AÇO PARA MICROFONES"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/globo-tk-20-1.png",
+   "produtos/globo-tk-20-2.png"
+  ],
+  "video": null,
+  "tags": [
+   "acessorios",
+   "jwl brasil",
+   "microfone"
+  ],
+  "apiId": 178
+ },
+ {
+  "slug": "xlr-femea-1006",
+  "legacySlug": null,
+  "name": "XLR fêmea 1006",
+  "sku": "XLR FÊMEA 1006",
+  "category": "acessorios",
+  "tagline": "Plug XLR fêmea para microfones e instrumentos",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "PLUG XLR DE BORRACHA"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/xlr-femea-1006-1.png"
+  ],
+  "video": null,
+  "tags": [
+   "femea",
+   "instrumentos musicais",
+   "jwl brasil",
+   "plug",
+   "XLR"
+  ],
+  "apiId": 94
+ },
+ {
+  "slug": "xlr-macho-1005",
+  "legacySlug": null,
+  "name": "XLR macho 1005",
+  "sku": "XLR",
+  "category": "acessorios",
+  "tagline": "Plug XLR macho para microfones e instrumentos",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "PLUG XLR DE BORRACHA"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/xlr-macho-1005-1.png"
+  ],
+  "video": null,
+  "tags": [
+   "instrumentos musicais",
+   "jwl brasil",
+   "MACHO",
+   "plug",
+   "XLR"
+  ],
+  "apiId": 93
+ },
+ {
+  "slug": "xlr-macho-1002",
+  "legacySlug": null,
+  "name": "XLR macho 1002",
+  "sku": "XLR MACHO 1002",
+  "category": "acessorios",
+  "tagline": "Plug XLR macho para microfones e instrumentos",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "PLUG XLR METAL/ BORRACHA"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/xlr-macho-1002-1.png"
+  ],
+  "video": null,
+  "tags": [
+   "instrumentos",
+   "jwl brasil",
+   "MACHO",
+   "microfone",
+   "plug",
+   "XLR"
+  ],
+  "apiId": 72
+ },
+ {
+  "slug": "mx-402i",
+  "legacySlug": null,
+  "name": "MX-402i",
+  "sku": "MX-402I",
+  "category": "mesa-de-som",
+  "tagline": "Mesa de áudio passiva de 4 canais com interface USB",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "02 Entradas Mono combo"
+     },
+     {
+      "text": "02 Entradas P10 estéreo"
+     },
+     {
+      "text": "02 Equalização"
+     },
+     {
+      "text": "Chave Phantom Power ( + 48V);"
+     },
+     {
+      "text": "MAIN (R/ L)"
+     },
+     {
+      "text": "Ganho, efeito e volume independente;"
+     },
+     {
+      "text": "Controle master e delay;"
+     },
+     {
+      "text": "Entrada para fone de ouvido;"
+     },
+     {
+      "text": "Entrada de gravação estérea RCA;"
+     },
+     {
+      "text": "Entrada USB"
+     },
+     {
+      "text": "Funções Bluetooth e MP3;"
+     },
+     {
+      "text": "Interface de saída estéreo"
+     },
+     {
+      "text": "Tela de LCD."
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/mx-402i-1.png",
+   "produtos/mx-402i-3.png"
+  ],
+  "video": null,
+  "tags": [
+   "gravacao",
+   "interface",
+   "jwl brasil",
+   "mesa",
+   "som",
+   "USB"
+  ],
+  "apiId": 65
+ },
+ {
+  "slug": "u-588",
+  "legacySlug": null,
+  "name": "U-588",
+  "sku": "U-588",
+  "category": "edicao-limitada",
+  "tagline": "Microfone sem fio UHF duplo — edição limitada",
+  "specs": [
+   {
+    "title": "Receptor",
+    "items": [
+     {
+      "label": "Faixa de Frequência operacional",
+      "value": "614 – 698MHz"
+     },
+     {
+      "label": "Frequência de recebimento",
+      "value": "Frequência Fixa"
+     },
+     {
+      "label": "Largura de Banda",
+      "value": "50MHz"
+     },
+     {
+      "label": "Resposta de Frequência",
+      "value": "50Hz-16kHz"
+     },
+     {
+      "label": "Desvio nominal/ erro de pico",
+      "value": "±24kHz /±28kHz"
+     },
+     {
+      "label": "Distorção Harmônica Total",
+      "value": "<0.9%"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "– 98dBm"
+     },
+     {
+      "label": "Seleção de canal adjacente",
+      "value": "> 75dB"
+     },
+     {
+      "label": "Impedância de intermediação",
+      "value": "> 70dB"
+     },
+     {
+      "label": "Filtro de ruído",
+      "value": "> 75dB"
+     },
+     {
+      "label": "Requisito de Energia",
+      "value": "DC 12V"
+     }
+    ]
+   },
+   {
+    "title": "Transmissor",
+    "items": [
+     {
+      "label": "Frequência de Operação",
+      "value": "614 – 618MHz"
+     },
+     {
+      "label": "Estabilidade de Frequência",
+      "value": "+ 0,005%"
+     },
+     {
+      "label": "Resposta de Frequência",
+      "value": "50Hz-16kHz"
+     },
+     {
+      "label": "Largura de banda de frequência",
+      "value": "50MHz"
+     },
+     {
+      "label": "Radiação harmônica",
+      "value": "< -55dB"
+     },
+     {
+      "label": "Deslocamento Máximo",
+      "value": "±60MHz"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "– 80±3dB"
+     },
+     {
+      "label": "Alimentação",
+      "value": "2 pilhas x 1,5 v (AA)"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/u-588-1.png",
+   "produtos/u-588-2.png",
+   "produtos/u-588-3.png",
+   "produtos/u-588-4.jpg"
+  ],
+  "video": null,
+  "tags": [
+   "bastao",
+   "jwl brasil",
+   "microfone sem fio",
+   "profissional"
+  ],
+  "apiId": 63
+ },
+ {
+  "slug": "ems-580",
+  "legacySlug": null,
+  "name": "EMS-580",
+  "sku": "EMS-580",
+  "category": "microfone-com-fio",
+  "tagline": "Microfone dinâmico profissional — EMS-580",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "Microfone dinâmico"
+     },
+     {
+      "label": "Diretividade",
+      "value": "Unidirecional"
+     },
+     {
+      "text": "Com chave liga e desliga"
+     },
+     {
+      "label": "Frequência de Resposta",
+      "value": "70Hz – 13kHz"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "-74dB ± 3dB (a 1 kHz)"
+     },
+     {
+      "label": "Impedância",
+      "value": "600 Ohms ± 30% (a 1 kHz)"
+     },
+     {
+      "label": "Cabo",
+      "value": "P10/ XLR"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/ems-580-1.png",
+   "produtos/ems-580-3.png"
+  ],
+  "video": null,
+  "tags": [
+   "com chave",
+   "jwl brasil",
+   "microfone com fio"
+  ],
+  "apiId": 61
+ },
+ {
+  "slug": "ba-30",
+  "legacySlug": null,
+  "name": "BA-30",
+  "sku": "BA-30",
+  "category": "microfone-com-fio",
+  "tagline": "Microfone dinâmico profissional — BA-30",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "Microfone dinâmico"
+     },
+     {
+      "label": "Diretividade",
+      "value": "Unidirecional"
+     },
+     {
+      "text": "Com chave liga e desliga"
+     },
+     {
+      "label": "Frequência de Resposta",
+      "value": "70Hz - 13kHz"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "-74dB ± 3dB (a 1 kHz)"
+     },
+     {
+      "label": "Impedância",
+      "value": "600 Ohms ± 30% (a 1 kHz)"
+     },
+     {
+      "label": "Cabo",
+      "value": "P10/ XLR"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/ba-30-1.png",
+   "produtos/ba-30-2.png",
+   "produtos/ba-30-3.png"
+  ],
+  "video": null,
+  "tags": [
+   "com chave",
+   "jwl brasil",
+   "microfone com fio"
+  ],
+  "apiId": 60
+ },
+ {
+  "slug": "ba-58",
+  "legacySlug": null,
+  "name": "BA-58",
+  "sku": "BA-58",
+  "category": "microfone-com-fio",
+  "tagline": "Microfone dinâmico profissional — BA-58",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "Microfone Dinâmico"
+     },
+     {
+      "label": "Diretividade",
+      "value": "Unidirecional"
+     },
+     {
+      "text": "Sem chave liga e desliga"
+     },
+     {
+      "label": "Frequência de Resposta",
+      "value": "70Hz – 13kHz"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "-74dB ± 3dB (a 1 kHz)"
+     },
+     {
+      "label": "Impedância",
+      "value": "600 Ohms ± 30% (a 1 kHz)"
+     },
+     {
+      "label": "Cabo",
+      "value": "P10/ XLR"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/ba-58-1.png",
+   "produtos/ba-58-2.png",
+   "produtos/ba-58-3.png"
+  ],
+  "video": null,
+  "tags": [
+   "jwl brasil",
+   "microfone com fio",
+   "profissional",
+   "sem chave"
+  ],
+  "apiId": 58
+ },
+ {
+  "slug": "u-8017h",
+  "legacySlug": null,
+  "name": "U-8017H",
+  "sku": "U-8017H",
+  "category": "microfone-sem-fio",
+  "tagline": "Microfone sem fio UHF — U-8017 headset",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "label": "Frequência",
+      "value": "UHF: 619~692MHz"
+     },
+     {
+      "label": "Estabilidade de frequência",
+      "value": "± 0.005% ( -10ºC~50ºC )"
+     },
+     {
+      "label": "Modo de modulação",
+      "value": "FM"
+     },
+     {
+      "label": "Frequência máxima de modulação",
+      "value": "± 40kHz"
+     },
+     {
+      "label": "Resposta de frequência",
+      "value": "40Hz~20kHz"
+     },
+     {
+      "label": "S/N",
+      "value": "=100dB"
+     },
+     {
+      "label": "Alcance Efetivo",
+      "value": "60M"
+     },
+     {
+      "label": "Distorção",
+      "value": "= 0.5%"
+     }
+    ]
+   },
+   {
+    "title": "Microfone",
+    "items": [
+     {
+      "label": "Potência de saída RF",
+      "value": "10mW"
+     },
+     {
+      "text": "Supressão de ruídos"
+     },
+     {
+      "label": "Antena",
+      "value": "Potência externa escondida"
+     },
+     {
+      "label": "Cápsula de Captação",
+      "value": "Diretividade do condensador (microfone de cintura)"
+     },
+     {
+      "label": "Pilhas",
+      "value": "AA1.5V x 2 pilhas alcalinas"
+     },
+     {
+      "label": "Duração das Pilhas",
+      "value": "até 6 Horas"
+     }
+    ]
+   },
+   {
+    "title": "Receptor",
+    "items": [
+     {
+      "label": "Modo de Recepção",
+      "value": "dupla conversão Super heteródino"
+     },
+     {
+      "label": "Vibração de frequência",
+      "value": "PLL lock"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "-93 dBm"
+     },
+     {
+      "label": "Saída de Áudio",
+      "value": "6.35 saída sem balanço: 0~500mV"
+     },
+     {
+      "label": "Fonte/ Alimentação",
+      "value": "230V/50Hz ou 110V/60Hz"
+     },
+     {
+      "label": "Potência",
+      "value": "3W"
+     },
+     {
+      "label": "Consumo de Potência",
+      "value": "2W"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/u-8017h-1.png",
+   "produtos/u-8017h-2.png",
+   "produtos/u-8017h-3.png"
+  ],
+  "video": null,
+  "tags": [
+   "bodypack",
+   "HEADSET",
+   "jwl",
+   "microfone"
+  ],
+  "apiId": 56
+ },
+ {
+  "slug": "u-8017",
+  "legacySlug": null,
+  "name": "U-8017",
+  "sku": "U-8017",
+  "category": "microfone-sem-fio",
+  "tagline": "Microfone sem fio UHF — U-8017 bastão",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "label": "Frequência",
+      "value": "UHF: 619~692MHz"
+     },
+     {
+      "label": "Estabilidade de frequência",
+      "value": "± 0.005% ( -10ºC~50ºC )"
+     },
+     {
+      "label": "Modo de modulação",
+      "value": "FM"
+     },
+     {
+      "label": "Frequência máxima de modulação",
+      "value": "± 40kHz"
+     },
+     {
+      "label": "Resposta de frequência",
+      "value": "40Hz~20kHz"
+     },
+     {
+      "label": "S/N",
+      "value": "=100dB"
+     },
+     {
+      "label": "Alcance Efetivo",
+      "value": "60M"
+     },
+     {
+      "label": "Distorção",
+      "value": "= 0.5%"
+     }
+    ]
+   },
+   {
+    "title": "Microfone",
+    "items": [
+     {
+      "label": "Potência de saída RF",
+      "value": "10mW"
+     },
+     {
+      "text": "Supressão de ruídos"
+     },
+     {
+      "label": "Antena",
+      "value": "Potência externa escondida"
+     },
+     {
+      "label": "Cápsula de Captação",
+      "value": "Diretividade do cardióide Dinâmico"
+     },
+     {
+      "label": "Pilhas",
+      "value": "AA1.5V x 2 pilhas alcalinas"
+     },
+     {
+      "label": "Duração das Pilhas",
+      "value": "até 6 Horas"
+     }
+    ]
+   },
+   {
+    "title": "Receptor",
+    "items": [
+     {
+      "label": "Modo de Recepção",
+      "value": "dupla conversão Super heteródino"
+     },
+     {
+      "label": "Vibração de frequência",
+      "value": "PLL lock"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "-93 dBm"
+     },
+     {
+      "label": "Saída de Áudio",
+      "value": "6.35 saída sem balanço: 0~500mV"
+     },
+     {
+      "label": "Fonte/ Alimentação",
+      "value": "230V/50Hz ou 110V/60Hz"
+     },
+     {
+      "label": "Potência",
+      "value": "3W"
+     },
+     {
+      "label": "Consumo de Potência",
+      "value": "2W"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/u-8017-1.png",
+   "produtos/u-8017-2.png"
+  ],
+  "video": null,
+  "tags": [
+   "bastao",
+   "jwl brasil",
+   "microfone sem fio"
+  ],
+  "apiId": 55
+ },
+ {
+  "slug": "u-585hh",
+  "legacySlug": null,
+  "name": "U-585HH",
+  "sku": "U-585HH",
+  "category": "microfone-sem-fio",
+  "tagline": "Microfone sem fio UHF — headset / headset",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "label": "Frequência",
+      "value": "UHF 614 a 692 MHz"
+     },
+     {
+      "label": "Estabilidade de frequência",
+      "value": "0.005 % (-10ºC ~ 50ºC )"
+     },
+     {
+      "label": "Modo de modulação",
+      "value": "FM"
+     },
+     {
+      "label": "Modulação máxima de frequência",
+      "value": "40kHz"
+     },
+     {
+      "label": "Resposta de frequência",
+      "value": "40Hz ~ 20kHz"
+     },
+     {
+      "text": "S/N = 100dB"
+     },
+     {
+      "label": "Alcance efetivo",
+      "value": "100M (300INCH)"
+     },
+     {
+      "label": "Distorção",
+      "value": "<0.5%"
+     }
+    ]
+   },
+   {
+    "title": "Microfone",
+    "items": [
+     {
+      "text": "Diretividade do condensador (microfone duplo headset)"
+     },
+     {
+      "text": "Transmissor duplo bodypack"
+     }
+    ]
+   },
+   {
+    "title": "Receptor",
+    "items": [
+     {
+      "label": "Modo de Recepção",
+      "value": "Dupla Conversão Super Heterodyne"
+     },
+     {
+      "label": "Frequência",
+      "value": "PLL lock"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "-93 dBm"
+     },
+     {
+      "label": "Saída de Áudio",
+      "value": "Saída Balanceada XLR: 0~400mV, Saída sem Balanço 6.35: 0 ~350mV"
+     },
+     {
+      "label": "Fonte/ Alimentação",
+      "value": "230V/50Hz ou 110V/60Hz ou DC15 ~ 20V"
+     },
+     {
+      "label": "Potência",
+      "value": "6W"
+     },
+     {
+      "label": "Consumo de Potência",
+      "value": "3W"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/u-585hh-1.png",
+   "produtos/u-585hh-3.png"
+  ],
+  "video": null,
+  "tags": [
+   "bodypack",
+   "HEADSET",
+   "jwl brasil",
+   "microfone sem fio"
+  ],
+  "apiId": 54
+ },
+ {
+  "slug": "u-585h",
+  "legacySlug": null,
+  "name": "U-585H",
+  "sku": "U-585H",
+  "category": "microfone-sem-fio",
+  "tagline": "Microfone sem fio UHF — bastão / headset",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "label": "Frequência",
+      "value": "UHF 614 a 692 MHz"
+     },
+     {
+      "label": "Estabilidade de frequência",
+      "value": "0.005 % (-10ºC ~ 50ºC )"
+     },
+     {
+      "label": "Modo de modulação",
+      "value": "FM"
+     },
+     {
+      "label": "Modulação máxima de frequência",
+      "value": "40kHz"
+     },
+     {
+      "label": "Resposta de frequência",
+      "value": "40Hz ~ 20kHz"
+     },
+     {
+      "text": "S/N = 100dB"
+     },
+     {
+      "label": "Alcance efetivo",
+      "value": "100M (300INCH)"
+     },
+     {
+      "label": "Distorção",
+      "value": "<0.5%"
+     }
+    ]
+   },
+   {
+    "title": "Microfone",
+    "items": [
+     {
+      "label": "Potência de saída RF",
+      "value": "10mW"
+     },
+     {
+      "text": "Supressão de ruídos"
+     },
+     {
+      "label": "Antena",
+      "value": "potência fixa"
+     }
+    ]
+   },
+   {
+    "title": "Cápsula de captação",
+    "items": [
+     {
+      "text": "Diretividade do cardióide dinâmico (microfone bastão)"
+     },
+     {
+      "text": "Diretividade do condensador (microfone headset)"
+     },
+     {
+      "label": "Pilhas",
+      "value": "AA1.5Vx2 pilhas alcalinas"
+     },
+     {
+      "label": "Duração de pilhas",
+      "value": "até 6 horas"
+     }
+    ]
+   },
+   {
+    "title": "Receptor",
+    "items": [
+     {
+      "label": "Modo de Recepção",
+      "value": "Dupla Conversão Super Heterodyne"
+     },
+     {
+      "label": "Frequência",
+      "value": "PLL lock"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "-93 dBm"
+     },
+     {
+      "label": "Saída de Áudio",
+      "value": "Saída Balanceada XLR: 0~400mV, Saída sem Balanço 6.35: 0 ~350mV"
+     },
+     {
+      "label": "Fonte/ Alimentação",
+      "value": "230V/50Hz ou 110V/60Hz ou DC15 ~ 20V"
+     },
+     {
+      "label": "Potência",
+      "value": "6W"
+     },
+     {
+      "label": "Consumo de Potência",
+      "value": "3W"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/u-585h-1.png",
+   "produtos/u-585h-2.png",
+   "produtos/u-585h-3.png",
+   "produtos/u-585h-4.png"
+  ],
+  "video": null,
+  "tags": [
+   "bastao",
+   "bodypack",
+   "HEADSET",
+   "jwl brasil",
+   "microfone sem fio"
+  ],
+  "apiId": 53
+ },
+ {
+  "slug": "u-585",
+  "legacySlug": null,
+  "name": "U-585",
+  "sku": "U-585",
+  "category": "microfone-sem-fio",
+  "tagline": "Microfone sem fio UHF — bastão / bastão",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "label": "Frequência",
+      "value": "UHF: 619~692MHz"
+     },
+     {
+      "label": "Estabilidade de Frequência",
+      "value": "0.005% ( -10ºC~50ºC )"
+     },
+     {
+      "label": "Modo de Modulação",
+      "value": "FM"
+     },
+     {
+      "label": "Modulação Máxima da Frequência",
+      "value": "40kHz"
+     },
+     {
+      "label": "Resposta de Frequência",
+      "value": "40Hz~20kHz"
+     },
+     {
+      "label": "S/N",
+      "value": "=100dB"
+     },
+     {
+      "label": "Alcance Efetivo",
+      "value": "100M ( 300INCH )"
+     },
+     {
+      "label": "Distorção",
+      "value": "= 0.5%"
+     }
+    ]
+   },
+   {
+    "title": "Microfone",
+    "items": [
+     {
+      "label": "Potência de Saída RF",
+      "value": "10mW"
+     },
+     {
+      "text": "Supressão de Ruídos"
+     },
+     {
+      "label": "Antena",
+      "value": "Potência Fixa"
+     },
+     {
+      "label": "Cápsula de Captação",
+      "value": "Unidirecional Dinâmico ( Microfone duplo bastão)"
+     },
+     {
+      "label": "Pilhas",
+      "value": "AA1.5V x 2 Pilhas Alcalinas"
+     },
+     {
+      "label": "Duração das Pilhas",
+      "value": "Até 6 Horas"
+     }
+    ]
+   },
+   {
+    "title": "Receptor",
+    "items": [
+     {
+      "label": "Modo de Recepção",
+      "value": "Dupla Conversão Super Heterodyne"
+     },
+     {
+      "label": "Vibração da frequência",
+      "value": "PLL lock"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "-93 dBm"
+     },
+     {
+      "label": "Saída de Áudio",
+      "value": "Saída Balanceada XLR: 0~400mV, Saída sem Balanço 6.35: 0 ~350mV"
+     },
+     {
+      "label": "Fonte/ Alimentação",
+      "value": "230V/50Hz ou 110V/60Hz ou DC15 ~ 20V"
+     },
+     {
+      "label": "Potência",
+      "value": "6W"
+     },
+     {
+      "label": "Consumo de Potência",
+      "value": "3W"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/u-585-1.png",
+   "produtos/u-585-2.png",
+   "produtos/u-585-3.png",
+   "produtos/u-585-4.png"
+  ],
+  "video": null,
+  "tags": [
+   "bastao",
+   "duplo",
+   "jwl brasil",
+   "microfone",
+   "microfone sem fio"
+  ],
+  "apiId": 52
+ },
+ {
+  "slug": "capsula-u-585",
+  "legacySlug": null,
+  "name": "Cápsula U-585",
+  "sku": "CAPSULA U-585",
+  "category": "acessorios",
+  "tagline": "Cápsula de reposição para os microfones U-585, U-585H e U-585HH",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "text": "Cápsula Dinâmico / Unidirecional"
+     },
+     {
+      "label": "Estabilidade da Frequência",
+      "value": "±0.005%"
+     },
+     {
+      "label": "Alcance dinâmico",
+      "value": "> 100 dB"
+     },
+     {
+      "label": "Saída de áudio",
+      "value": "XLR 0~500mV."
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/capsula-u-585-2.png",
+   "produtos/capsula-u-585-3.png"
+  ],
+  "video": null,
+  "tags": [
+   "capsula",
+   "jwl brasil",
+   "microfone",
+   "U-585",
+   "U-585H",
+   "U-585HH"
+  ],
+  "apiId": 75
+ },
+ {
+  "slug": "fonte-u-585",
+  "legacySlug": null,
+  "name": "Fonte U-585",
+  "sku": "FONTE U-585",
+  "category": "acessorios",
+  "tagline": "Fonte bivolt para toda a linha U-585 e U-8017",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "label": "Input",
+      "value": "100-240V AC 50/60Hz"
+     },
+     {
+      "text": "Fonte bivolt 12V 1.0A"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/fonte-u-585-1.png",
+   "produtos/fonte-u-585-2.png"
+  ],
+  "video": null,
+  "tags": [
+   "fonte",
+   "jwl brasil",
+   "U-585",
+   "U-585H",
+   "U-585HH",
+   "U-8017",
+   "U-8017H",
+   "U-8017X"
+  ],
+  "apiId": 70
+ },
+ {
+  "slug": "u-8017x",
+  "legacySlug": null,
+  "name": "U-8017X",
+  "sku": "U-8017X",
+  "category": "microfone-sem-fio",
+  "tagline": "Microfone sem fio UHF — U-8017X USB",
+  "specs": [
+   {
+    "title": "Receptor",
+    "items": [
+     {
+      "label": "Frequência de trabalho",
+      "value": "660 – 685MHz"
+     },
+     {
+      "text": "Receptor Super-Heterodino"
+     },
+     {
+      "text": "Resposta de frequência 30 a 20kHz ±3 dB"
+     },
+     {
+      "label": "Estabilidade de frequência",
+      "value": "< 0,1%"
+     },
+     {
+      "label": "Distorção harmônica",
+      "value": "05% (1kHz)"
+     },
+     {
+      "label": "Relação Sinal/Ruído",
+      "value": "> 96 dB"
+     },
+     {
+      "label": "T.H.D.",
+      "value": "< 0.5% @ 1kHz"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "-94 dB"
+     },
+     {
+      "label": "Rejeição de imagem",
+      "value": "> 90 dB"
+     },
+     {
+      "text": "Alimentação externa USB 5V"
+     },
+     {
+      "label": "Antena",
+      "value": "Cabo P2/P10"
+     }
+    ]
+   },
+   {
+    "title": "Microfone / transmissor",
+    "items": [
+     {
+      "label": "Frequência de trabalho",
+      "value": "660-685 MHz"
+     },
+     {
+      "label": "Estabilidade de frequência",
+      "value": "-0,0005%"
+     },
+     {
+      "label": "Modulação",
+      "value": "π / 4-DQPSK"
+     },
+     {
+      "label": "Alimentação",
+      "value": "3V – 2 Pilhas AA"
+     },
+     {
+      "label": "Antena",
+      "value": "Interna"
+     },
+     {
+      "label": "Padrão Polar",
+      "value": "Cardióide"
+     },
+     {
+      "label": "Sampling Ratio",
+      "value": "48kHz"
+     },
+     {
+      "label": "Cápsula",
+      "value": "Dinâmica"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/u-8017x-1.png",
+   "produtos/u-8017x-2.png"
+  ],
+  "video": null,
+  "tags": [
+   "bastao",
+   "jwl brasil",
+   "microfone sem fio",
+   "USB"
+  ],
+  "apiId": 57
+ },
+ {
+  "slug": "j-m1",
+  "legacySlug": null,
+  "name": "J-M1",
+  "sku": "J-M1",
+  "category": "microfone-com-fio",
+  "tagline": "Microfone de lapela condensador omnidirecional",
+  "specs": [
+   {
+    "title": "Especificações",
+    "items": [
+     {
+      "label": "Padrão Polar",
+      "value": "Omnidirecional"
+     },
+     {
+      "label": "Transdutor",
+      "value": "Condensador"
+     },
+     {
+      "label": "Frequência De Resposta",
+      "value": "65Hz ~ 18kHz"
+     },
+     {
+      "label": "Sinal / Ruído",
+      "value": "74 dB SPL"
+     },
+     {
+      "label": "Sensibilidade",
+      "value": "30 dB ±3 dB / 0 dB = 1v / Pa , 1khz"
+     },
+     {
+      "label": "Impedância",
+      "value": "1000 Ω"
+     },
+     {
+      "label": "Conector",
+      "value": "Com plug de 3,5mm de ouro de 4 pólos"
+     },
+     {
+      "label": "Acessório",
+      "value": "Clipe de lapela, bateria Lr44, espuma protetora de adaptador 1/4”"
+     },
+     {
+      "label": "Tipo Bateria",
+      "value": "Lr44"
+     }
+    ]
+   }
+  ],
+  "images": [
+   "produtos/j-m1-2.png",
+   "produtos/j-m1-3.png"
+  ],
+  "video": null,
+  "tags": [
+   "JM1",
+   "jwl brasil",
+   "lapela",
+   "microfone",
+   "P10"
+  ],
+  "apiId": 46
+ }
+]
