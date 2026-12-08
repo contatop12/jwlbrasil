@@ -1,5 +1,5 @@
 /** Filtro da página /produtos/: categorias + busca por modelo, sincronizado com a URL. */
-import { $, $$, norm } from './util.ts';
+import { $, $$, norm, revealActiveChip } from './util.ts';
 
 export default (): void => {
   const root = $('[data-filter-root]');
@@ -24,6 +24,7 @@ export default (): void => {
       if (ok) n++;
     }
     chips.forEach((c) => (c.dataset.filter === catSel ? c.setAttribute('aria-current', 'page') : c.removeAttribute('aria-current')));
+    revealActiveChip();
     if (count) count.textContent = `${n} ${n === 1 ? 'produto' : 'produtos'}`;
     if (empty) empty.hidden = n > 0;
     if (push) {

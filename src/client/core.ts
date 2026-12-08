@@ -1,4 +1,4 @@
-import { $, $$, store } from './util.ts';
+import { $, $$, revealActiveChip, store } from './util.ts';
 
 const GTAG = 'GT-P84MMDT';
 
@@ -118,6 +118,7 @@ const cepForms = (): void => {
 export const initCore = (): void => {
   header();
   notice();
+  revealActiveChip();
   consent();
   prefill();
   cepForms();
