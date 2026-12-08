@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.cache/
+.wrangler/
+.dev.vars
+.env
+*.log
+# vídeos originais (≈48 MB cada) ficam fora do git; as versões web vão em assets-src/video/web
+assets-src/video/originais/
+# arquivos do Blender de trabalho
+*.blend1
