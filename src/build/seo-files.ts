@@ -133,6 +133,8 @@ export const redirects = (): string => {
   const lines = [
     '# URLs antigas do WordPress → novas páginas (301)',
     ...products.filter((p) => p.legacySlug).map((p) => `/produtos/${p.category}/${p.legacySlug}/ ${productUrl(p)} 301`),
+    // /produtos/<categoria>/ (URL de produto sem o modelo) → página da categoria
+    ...categories.flatMap((c) => [`/produtos/${c.slug}/ ${categoryUrl(c.slug)} 301`, `/produtos/${c.slug} ${categoryUrl(c.slug)} 301`]),
     '/carrinho/ /produtos/ 301',
     '/carrinho /produtos/ 301',
     '/loja/ /produtos/ 301',
