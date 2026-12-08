@@ -1,5 +1,6 @@
 /** Formulários de contato e assistência: envia para /api/contato; se o envio falhar, oferece WhatsApp/e-mail já preenchidos. */
 import { $, $$, escapeHtml } from './util.ts';
+import { getAttribution } from './attribution.ts';
 
 const WA = '5511998502939';
 
@@ -23,7 +24,7 @@ export default (): void => {
       btn.disabled = true;
       btn.textContent = 'Enviando…';
       try {
-        const r = await fetch('/api/contato', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...data, pagina: location.pathname }) });
+        const r = await fetch('/api/contato', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...data, pagina: location.pathname, ...getAttribution() }) });
         if (!r.ok) throw new Error(String(r.status));
         form.reset();
         status.classList.add('is-ok');

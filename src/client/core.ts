@@ -1,4 +1,5 @@
 import { $, $$, revealActiveChip, store } from './util.ts';
+import { captureAttribution } from './attribution.ts';
 
 const GTAG = 'GT-P84MMDT';
 
@@ -116,6 +117,7 @@ const cepForms = (): void => {
 };
 
 export const initCore = (): void => {
+  captureAttribution();
   header();
   notice();
   revealActiveChip();

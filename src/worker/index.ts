@@ -19,10 +19,26 @@ const json = (status: number, body: unknown): Response =>
 const FIELDS = ['tipo', 'nome', 'telefone', 'email', 'produto', 'mensagem', 'pagina'] as const;
 const LIMITS: Record<(typeof FIELDS)[number], number> = { tipo: 20, nome: 120, telefone: 30, email: 160, produto: 80, mensagem: 2000, pagina: 200 };
 
+const sameHost = (a: string, b: string): boolean => {
+  try {
+    return new URL(a).host === new URL(b).host;
+  } catch {
+    return false; // Origin: null ou ilegível
+  }
+};
+
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'gbraid', 'wbraid'];
+const cleanUtm = (v: unknown): Record<string, string> => {
+  const out: Record<string, string> = {};
+  if (v && typeof v === 'object') for (const k of UTM_KEYS) { const x = (v as Record<string, unknown>)[k]; if (typeof x === 'string' && x.trim()) out[k] = x.trim().slice(0, 200); }
+  return out;
+};
+const str = (v: unknown, max: number): string => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+
 const contact = async (req: Request, env: Env): Promise<Response> => {
   if (req.method !== 'POST') return json(405, { ok: false, error: 'method' });
   const origin = req.headers.get('origin');
-  if (origin && new URL(origin).host !== new URL(req.url).host) return json(403, { ok: false, error: 'origin' });
+  if (origin && !sameHost(origin, req.url)) return json(403, { ok: false, error: 'origin' });
   if (!(req.headers.get('content-type') ?? '').includes('application/json')) return json(415, { ok: false, error: 'type' });
   if (env.CONTACT_RATE) {
     const ip = req.headers.get('cf-connecting-ip') ?? 'anon';
@@ -46,7 +62,7 @@ const contact = async (req: Request, env: Env): Promise<Response> => {
   const r = await fetch(env.FORM_WEBHOOK_URL, {
     method: 'POST',
     headers: { 'content-type': 'application/json', ...(env.FORM_WEBHOOK_TOKEN ? { 'x-jwl-token': env.FORM_WEBHOOK_TOKEN } : {}) },
-    body: JSON.stringify({ ...clean, origem: 'site', recebido_em: new Date().toISOString(), pais: req.cf?.country ?? null, cidade: req.cf?.city ?? null }),
+    body: JSON.stringify({ ...clean, utm: cleanUtm(data.utm), landing: str(data.landing, 300), referrer: str(data.referrer, 300), origem: 'site', recebido_em: new Date().toISOString(), pais: req.cf?.country ?? null, cidade: req.cf?.city ?? null }),
   });
   return r.ok ? json(200, { ok: true }) : json(502, { ok: false, error: 'webhook' });
 };
