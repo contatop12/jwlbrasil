@@ -200,7 +200,7 @@ const logoTexture = (gl: WebGL2RenderingContext): WebGLTexture | null => {
   x.fillRect(128, 196, 256, 22);
   x.fillStyle = '#d8dade';
   x.font = '700 84px Archivo, Arial, sans-serif';
-  x.fillText('U-585 UHF', 256, 384);
+  x.fillText('JWL BRASIL', 256, 384);
   const t = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, t);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
