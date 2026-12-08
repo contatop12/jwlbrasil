@@ -1,0 +1,28 @@
+{
+  "name": "jwlbrasil-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site da JWL Brasil (áudio profissional) — HTML, CSS e TypeScript estáticos servidos pelo Cloudflare Workers.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "dev": "node scripts/build.ts --watch --serve",
+    "preview": "node scripts/serve.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p src/worker",
+    "video": "node scripts/video.ts",
+    "deploy": "wrangler deploy",
+    "cf:dev": "wrangler dev",
+    "cf:check": "wrangler deploy --dry-run"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.171.1"
+  }
+}
