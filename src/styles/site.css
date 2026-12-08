@@ -122,6 +122,56 @@ address {
   background: var(--red);
   color: var(--white);
 }
+
+/* ---------- barra de rolagem: fader de mesa ----------
+   Trilho preto com a fenda do fader; o cursor é a tampa de alumínio com marca vermelha no centro.
+   Chrome/Edge/Safari desenham via ::-webkit-scrollbar. O Firefox só aceita cores (scrollbar-color),
+   e no Chrome 121+ scrollbar-color desliga os pseudo-elementos, por isso fica isolado no @supports. */
+:root::-webkit-scrollbar {
+  width: 14px;
+}
+:root::-webkit-scrollbar-track {
+  background:
+    linear-gradient(90deg, transparent calc(50% - 1px), var(--stage-3) 0 calc(50% + 1px), transparent 0),
+    var(--black);
+}
+:root::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 4px;
+  background:
+    linear-gradient(transparent calc(50% - 1px), var(--red) 0 calc(50% + 1px), transparent 0),
+    repeating-linear-gradient(transparent 0 3px, rgba(0, 0, 0, 0.13) 3px 4px),
+    linear-gradient(90deg, var(--white), var(--alu) 45%, var(--alu-2));
+  background-clip: padding-box;
+}
+:root::-webkit-scrollbar-thumb:hover {
+  background:
+    linear-gradient(transparent calc(50% - 1px), var(--red) 0 calc(50% + 1px), transparent 0),
+    repeating-linear-gradient(transparent 0 3px, rgba(0, 0, 0, 0.13) 3px 4px),
+    linear-gradient(90deg, var(--white), var(--white) 45%, var(--alu));
+  background-clip: padding-box;
+}
+:root::-webkit-scrollbar-thumb:active {
+  background:
+    linear-gradient(transparent calc(50% - 2px), var(--red) 0 calc(50% + 2px), transparent 0),
+    repeating-linear-gradient(transparent 0 3px, rgba(0, 0, 0, 0.13) 3px 4px),
+    linear-gradient(90deg, var(--white), var(--white) 45%, var(--alu));
+  background-clip: padding-box;
+}
+:root::-webkit-scrollbar-corner {
+  background: var(--black);
+}
+@supports not selector(::-webkit-scrollbar) {
+  :root {
+    scrollbar-color: var(--alu-2) var(--black);
+  }
+}
+/* rolagens internas (faixas, miniaturas): finas, no tom do painel */
+.strips,
+.gallery__thumbs {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) var(--alu);
+}
 .sr {
   position: absolute !important;
   width: 1px;
@@ -407,6 +457,8 @@ main:focus {
     transition: transform 0.35s var(--ease), visibility 0s 0.35s;
     visibility: hidden;
     overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--mute) var(--black);
   }
   .menu-open .hdr__nav {
     transform: none;
@@ -695,7 +747,6 @@ main:focus {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     padding-bottom: 12px;
-    scrollbar-width: thin;
   }
   .strip {
     scroll-snap-align: start;
