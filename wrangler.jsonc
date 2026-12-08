@@ -1,0 +1,35 @@
+{
+  // JWL Brasil — site estático (dist/) no Cloudflare Workers + API do formulário em /api/*.
+  // `npx wrangler deploy` roda o build (npm run build → ./dist) e publica.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "jwlbrasil",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "build": {
+    "command": "npm run build",
+    "watch_dir": ["src", "assets-src", "scripts"]
+  },
+  "assets": {
+    "directory": "./dist",
+    // /lojas → /lojas/ ; /lojas/index.html → /lojas/
+    "html_handling": "auto-trailing-slash",
+    // URL inexistente → dist/404.html com status 404
+    "not_found_handling": "404-page",
+    // Só estes caminhos executam o Worker; o resto sai direto dos arquivos estáticos
+    "run_worker_first": ["/api/*", "/produtos/", "/robots.txt"],
+    "binding": "ASSETS"
+  },
+  // Anti-spam do formulário: até 5 envios por minuto por IP
+  "ratelimits": [
+    {
+      "name": "CONTACT_RATE",
+      "namespace_id": "2401",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
+  // Para receber os formulários, cadastre o secret FORM_WEBHOOK_URL (e opcionalmente FORM_WEBHOOK_TOKEN):
+  //   npx wrangler secret put FORM_WEBHOOK_URL
+  "observability": {
+    "enabled": true
+  }
+}
