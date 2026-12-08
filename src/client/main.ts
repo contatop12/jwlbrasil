@@ -3,6 +3,7 @@ import { initCore } from './core.ts';
 
 const loaders: Record<string, () => Promise<{ default: () => void }>> = {
   wave: () => import('./wave.ts'),
+  mic3d: () => import('./mic3d.ts'),
   reveal: () => import('./reveal.ts'),
   filter: () => import('./filter.ts'),
   gallery: () => import('./gallery.ts'),

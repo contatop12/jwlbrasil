@@ -550,6 +550,94 @@ main:focus {
 .hero__media {
   position: relative;
 }
+/* fundo: palco em baixa opacidade, escurecido do lado do texto */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+.hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 40%;
+  opacity: 0.4;
+}
+.hero__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.7) 34%, rgba(0, 0, 0, 0.08) 70%, rgba(0, 0, 0, 0.3) 100%),
+    linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0) 38%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 22%);
+}
+/* microfone 3D (WebGL) */
+.hero__3d {
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  aspect-ratio: 1 / 1.06;
+}
+.hero__3d::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  width: 58%;
+  height: 10%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(224, 43, 32, 0.32), rgba(224, 43, 32, 0));
+  filter: blur(6px);
+  pointer-events: none;
+}
+.hero__3d canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease);
+  cursor: grab;
+  touch-action: pan-y;
+}
+.hero__3d.is-ready canvas {
+  opacity: 1;
+}
+.hero__3d canvas.is-drag {
+  cursor: grabbing;
+}
+.hero__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 1%;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-stretch: 112%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  transition: opacity 0.6s 1s;
+  pointer-events: none;
+}
+.hero__3d.is-ready .hero__hint {
+  opacity: 1;
+}
+.hero__3d.is-fallback {
+  aspect-ratio: auto;
+}
+.hero__3d.is-fallback::before {
+  display: none;
+}
 .hero__media img {
   width: 100%;
   max-width: 620px;
@@ -627,6 +715,36 @@ main:focus {
     order: -1;
     max-width: 440px;
     margin-inline: auto;
+  }
+  .hero__3d {
+    aspect-ratio: 5 / 4;
+    margin-bottom: -12px;
+  }
+  .hero__bg img {
+    object-position: 78% 30%;
+    opacity: 0.34;
+  }
+  .hero__bg::after {
+    background:
+      linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0.75) 45%, rgba(0, 0, 0, 0.15) 75%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0) 20%);
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .hero__bg img {
+    animation: hero-bg linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+  @keyframes hero-bg {
+    to {
+      transform: translateY(14%) scale(1.06);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__bg img {
+    animation: none;
   }
 }
 

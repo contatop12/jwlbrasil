@@ -84,8 +84,12 @@ const header = (): void => {
 
 const notice = (): void => {
   const n = $('[data-notice]');
-  if (!n || store.get('jwl-notice-585') === '1' || location.pathname.startsWith('/u-585-original')) return;
-  n.hidden = false;
+  if (!n) return;
+  // a barra já vem visível no HTML (sem deslocar o layout depois); só some para quem a fechou antes
+  if (store.get('jwl-notice-585') === '1') {
+    n.hidden = true;
+    return;
+  }
   $('[data-notice-close]', n)?.addEventListener('click', () => {
     n.hidden = true;
     store.set('jwl-notice-585', '1');

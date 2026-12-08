@@ -47,6 +47,7 @@ const ICONS: Record<string, string> = {
   close: '<path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   play: '<path d="M8 5v14l11-7z" fill="currentColor"/>',
   mic: '<rect x="9" y="2" width="6" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  rotate: '<path d="M20 11.5c0 2.5-3.6 4.5-8 4.5s-8-2-8-4.5S7.6 7 12 7c2 0 3.8.4 5.2 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M15.2 5.4 17.8 8l-3.2 1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
   shield: '<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
   wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   wave: '<path d="M2 12h3l2-6 3 12 3-15 3 18 2-9h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>',
@@ -108,7 +109,7 @@ ${m.head ?? ''}
 };
 
 const header = (path: string): Safe => html`<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<div class="notice" data-notice hidden>
+<div class="notice" data-notice${path.startsWith('/u-585-original') ? raw(' hidden') : ''}>
   <p><strong>Atenção:</strong> há microfones U-585 falsificados no mercado. <a href="/u-585-original/">Veja como identificar o original</a>.</p>
   <button type="button" class="notice__x" data-notice-close aria-label="Fechar aviso">${icon('close')}</button>
 </div>
