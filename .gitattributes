@@ -1,0 +1,9 @@
+# fim de linha LF no repositório e nas cópias de trabalho (evita diferenças só de CRLF no Windows)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.avif binary
+*.mp4 binary
+*.woff2 binary
+*.ico binary
