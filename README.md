@@ -40,7 +40,11 @@ Site institucional e catálogo da JWL Brasil (microfones, mesas de som e áudio 
 | sitemap, robots.txt, llms.txt, `_headers`, `_redirects` | `src/build/seo-files.ts` |
 | Estilos | `src/styles/site.css` |
 | Interações (onda sonora, localizador, galeria, formulário...) | `src/client/*.ts` |
+| Microfone 3D do topo (geometria, materiais, luz, interação) | `src/client/mic3d.ts` |
+| Fundo do topo (palco) | `assets-src/images/fundo/hero-palco.jpg` |
 | Worker (formulário `/api/contato`, redirecionamentos) | `src/worker/index.ts` |
+
+**Topo da home:** o microfone é desenhado em WebGL2 sem biblioteca (~10 kB): a geometria sai de um perfil de revolução no próprio código, então não há arquivo de modelo para baixar. Ele gira, inclina com o ponteiro, pode ser arrastado e acende a grade com a voz no "Teste com a sua voz". Com movimento reduzido fica parado; sem WebGL2 (ou sem JavaScript) aparece a foto do U-585. O fundo é uma imagem de palco gerada por IA (Codex), servida em AVIF de ~20 kB com baixa opacidade.
 
 **Imagens:** coloque o original em `assets-src/images/<pasta>/` e referencie pelo caminho relativo (ex.: `produtos/u-585-1.png`). O build gera as variantes AVIF/WebP com hash e guarda cache em `.cache/img`.
 

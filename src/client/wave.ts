@@ -3,6 +3,7 @@
  * com "Teste com a sua voz", desenha a forma de onda real do microfone (Web Audio, nada sai do navegador).
  */
 import { $, reducedMotion } from './util.ts';
+import { setVoice, voice } from './signal.ts';
 
 export default (): void => {
   const canvas = $<HTMLCanvasElement>('[data-wave]');
@@ -90,6 +91,7 @@ export default (): void => {
     }
     const rms = Math.sqrt(sum / n);
     level = Math.max(rms * 4, level * 0.92);
+    voice.level = Math.min(1, level);
     ctx.strokeStyle = '#E02B20';
     ctx.lineWidth = 2.4;
     ctx.shadowColor = 'rgba(224,43,32,.6)';
@@ -111,7 +113,8 @@ export default (): void => {
     ctx.clearRect(0, 0, w, h);
     if (analyser) drawVoice();
     else drawSynthetic(t);
-    raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0;
+    // com o teste de voz ligado o laço continua mesmo fora da tela: o microfone 3D depende do nível
+    raf = (visible || analyser) && !document.hidden ? requestAnimationFrame(frame) : 0;
   };
   const start = (): void => {
     if (!raf) raf = requestAnimationFrame(frame);
@@ -134,6 +137,7 @@ export default (): void => {
     stream = null;
     audioCtx = null;
     analyser = null;
+    setVoice(false);
     btn?.setAttribute('aria-pressed', 'false');
     if (label) label.textContent = 'Teste com a sua voz';
     if (reducedMotion()) {
@@ -156,6 +160,7 @@ export default (): void => {
       analyser.fftSize = 2048;
       buf = new Uint8Array(analyser.fftSize);
       src.connect(analyser);
+      setVoice(true);
       btn.setAttribute('aria-pressed', 'true');
       if (label) label.textContent = 'Parar o teste';
       if (note) note.textContent = 'Fale, cante ou bata palmas. O áudio fica só no seu aparelho.';

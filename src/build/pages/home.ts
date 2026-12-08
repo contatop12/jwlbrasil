@@ -1,12 +1,17 @@
 import { categories, company, homeFaq, YEARS } from '../../data/site.ts';
 import { html } from '../../shared/html.ts';
 import { byCategory, categoryUrl, highlights, productBySlug, productUrl, stores, ufsWithStores } from '../catalog.ts';
-import { brazilMap, ctaStores, faqBlock, reviewsBlock, supportBand, vtName } from '../components.ts';
+import { brazilMap, ctaStores, faqBlock, reviewsBlock, supportBand } from '../components.ts';
 import { picture, preloadImage } from '../images.ts';
 import { icon, type Page } from '../layout.ts';
 import { faqSchema, webPage } from '../schema.ts';
 
+/** Fundo do topo: palco gerado por IA, exibido com baixa opacidade. */
+const HERO_BG = 'fundo/hero-palco.jpg';
+
 export const homePage = (o: { og: string; heroImage: string; videoPoster: string }): Page => {
+  // foto do produto: usada se o navegador não tiver WebGL2 (ou sem JavaScript)
+  const heroPhoto = picture(o.heroImage, { alt: 'Microfone sem fio JWL U-585 com dois bastões e receptor', sizes: '(min-width: 900px) 46vw, 90vw', fallbackWidth: 840 });
   const featured = ['u-585', 'mx-402i', 'globo-tk-20'].map((s) => productBySlug.get(s)!).filter(Boolean);
   const ufs = ufsWithStores();
   const lines = categories.filter((c) => byCategory(c.slug).length);
@@ -19,12 +24,13 @@ export const homePage = (o: { og: string; heroImage: string; videoPoster: string
       description,
       og: o.og,
       bodyClass: 'is-home',
-      head: preloadImage(o.heroImage, '(min-width: 900px) 46vw, 90vw'),
+      head: preloadImage(HERO_BG, '100vw'),
       schema: [webPage('WebPage', '/', title, description), faqSchema(homeFaq)],
-      modules: ['wave', 'video', 'reveal'],
+      modules: ['wave', 'mic3d', 'video', 'reveal'],
     },
     body: html`
 <section class="hero" aria-labelledby="hero-title">
+  ${picture(HERO_BG, { alt: '', sizes: '100vw', priority: true, class: 'hero__bg', fallbackWidth: 1024 })}
   <div class="hero__in wrap">
     <div class="hero__copy">
       <h1 id="hero-title" class="hero__h1"><span class="hero__slogan">Fale bem.<br>Fale JWL.</span><span class="hero__sub">Microfones, mesas de som e áudio profissional desde 1995</span></h1>
@@ -34,8 +40,11 @@ export const homePage = (o: { og: string; heroImage: string; videoPoster: string
         <a class="btn btn--ghost-light btn--lg" href="/lojas/">${icon('pin')}Onde comprar</a>
       </div>
     </div>
-    <div class="hero__media">
-      ${picture(o.heroImage, { alt: 'Microfone sem fio JWL U-585 com dois bastões e receptor', sizes: '(min-width: 900px) 46vw, 90vw', priority: true, fallbackWidth: 840, vt: vtName('u-585') })}
+    <div class="hero__media hero__3d" data-mic3d>
+      <canvas role="img" aria-label="Microfone sem fio JWL em 3D. Arraste para girar."></canvas>
+      <p class="hero__hint" aria-hidden="true">${icon('rotate')}Arraste para girar</p>
+      <template>${heroPhoto}</template>
+      <noscript>${heroPhoto}</noscript>
     </div>
   </div>
   <div class="hero__signal" data-wave-wrap>

@@ -33,6 +33,7 @@ const WIDTHS: Record<string, number[]> = {
   marca: [96, 160, 240, 480],
   videos: [480, 960, 1280],
   render: [360, 560, 840, 1200, 1600],
+  fundo: [640, 1024, 1440],
 };
 const QUALITY = { avif: { quality: 50, effort: 5 }, webp: { quality: 76, effort: 5 } };
 const manifest = new Map<string, ImageInfo>();
