@@ -42,7 +42,31 @@ export default async (): Promise<void> => {
   rows.filter((r) => r[9] !== 0).forEach((r, i) => dots[i] && dotOf.set(r[0], dots[i]!));
   status.textContent = `${rows.length} lojas. Busque pelo CEP, cidade, nome da loja ou escolha um estado.`;
 
-  const render = (hits: Hit[], msg: string): void => {
+  // Busca sem loja (nenhum resultado, ou CEP de cidade sem revenda): oferece pedir indicação à JWL.
+  const indica = $('[data-indica]', root);
+  const indicaBox = indica && $('#indica-form', indica);
+  const indicaBtn = indica && $<HTMLButtonElement>('[data-indica-open]', indica);
+  const offer = (on: boolean, pre: { cidade?: string; uf?: string } = {}): void => {
+    if (!indica || !indicaBox) return;
+    // quem já abriu o formulário não perde o que digitou numa nova busca
+    if (!on && indicaBox.hidden) return void (indica.hidden = true);
+    indica.hidden = false;
+    const set = (name: string, v?: string): void => {
+      const el = $<HTMLInputElement | HTMLSelectElement>(`[name=${name}]`, indicaBox);
+      if (el && v && !el.value) el.value = v;
+    };
+    set('cidade', pre.cidade);
+    set('uf', pre.uf);
+  };
+  indicaBtn?.addEventListener('click', () => {
+    const open = indicaBox!.hidden;
+    indicaBox!.hidden = !open;
+    indicaBtn.setAttribute('aria-expanded', String(open));
+    if (open) $<HTMLInputElement>('input:not([type=hidden]):not([tabindex="-1"]), select', indicaBox!)?.focus();
+  });
+
+  const render = (hits: Hit[], msg: string, semLoja?: { cidade?: string; uf?: string }): void => {
+    offer(!!semLoja, semLoja);
     status.textContent = msg;
     list.innerHTML = hits
       .slice(0, 60)
@@ -84,11 +108,11 @@ export default async (): Promise<void> => {
       .slice(0, 3);
     const inCity = city ? rows.filter((r) => norm(r[4]) === norm(city) && r[5] === uf) : [];
     const ref = (inCity.filter((r) => r[9] !== 0).length ? inCity.filter((r) => r[9] !== 0) : anchors).slice(0, 6);
-    if (!ref.length) return render([], `Não encontramos lojas para o CEP ${cep}. Tente o nome da cidade ou escolha o estado.`);
+    if (!ref.length) return render([], `Não encontramos lojas para o CEP ${cep}. Tente o nome da cidade ou escolha o estado.`, { cidade: city, uf });
     const origin: [number, number] = [ref.reduce((s, r) => s + r[9], 0) / ref.length, ref.reduce((s, r) => s + r[10], 0) / ref.length];
     const hits = near(origin, Math.max(12, inCity.length));
     const where = city ? `${city}/${uf}` : `CEP ${cep}`;
-    render(hits, inCity.length ? `${inCity.length} ${inCity.length === 1 ? 'loja' : 'lojas'} em ${where} e as mais próximas, por distância aproximada.` : `Nenhuma loja em ${where}. Estas são as mais próximas.`);
+    render(hits, inCity.length ? `${inCity.length} ${inCity.length === 1 ? 'loja' : 'lojas'} em ${where} e as mais próximas, por distância aproximada.` : `Nenhuma loja em ${where}. Estas são as mais próximas.`, inCity.length ? undefined : { cidade: city, uf });
   };
 
   const byText = (term: string): void => {
@@ -101,7 +125,7 @@ export default async (): Promise<void> => {
       return words.every((w) => hay.includes(w));
     });
     hits.sort((a, b) => Number(norm(b[4]) === t) - Number(norm(a[4]) === t) || a[4].localeCompare(b[4]) || a[1].localeCompare(b[1]));
-    render(hits.map((r) => ({ r })), hits.length ? `${hits.length} ${hits.length === 1 ? 'loja encontrada' : 'lojas encontradas'} para “${term}”.` : `Nenhuma loja para “${term}”. Tente o CEP, a cidade ou escolha o estado.`);
+    render(hits.map((r) => ({ r })), hits.length ? `${hits.length} ${hits.length === 1 ? 'loja encontrada' : 'lojas encontradas'} para “${term}”.` : `Nenhuma loja para “${term}”. Tente o CEP, a cidade ou escolha o estado.`, hits.length ? undefined : {});
   };
 
   const byUf = (uf: string): void => {

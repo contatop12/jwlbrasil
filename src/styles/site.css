@@ -2380,6 +2380,178 @@ main:focus {
 .contact__ways address {
   margin: 0;
 }
+.contact__ways a {
+  overflow-wrap: anywhere;
+}
+/* Contato: card de assunto à direita no desktop; no celular vem primeiro (ordem do HTML), canais depois */
+.contact {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: clamp(24px, 4vw, 48px);
+}
+.contact .helper {
+  grid-column: 2;
+  grid-row: 1;
+}
+.contact .contact__ways {
+  grid-column: 1;
+  grid-row: 1;
+  padding-top: clamp(0px, 2.4vw, 32px);
+}
+@media (max-width: 900px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contact .helper,
+  .contact .contact__ways {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .contact .contact__ways {
+    padding-top: 0;
+  }
+}
+
+/* card "Como podemos ajudar?" */
+.helper {
+  min-width: 0;
+  background: var(--alu);
+  border-radius: 18px;
+  padding: clamp(20px, 2.6vw, 32px);
+}
+.helper__t {
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+  font-weight: 800;
+  font-stretch: 108%;
+  letter-spacing: -0.01em;
+  margin-bottom: 18px;
+}
+.helper__opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.opt {
+  position: relative;
+  display: flex;
+  cursor: pointer;
+}
+.opt__in {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+.opt__box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 14px 10px 18px;
+  background: var(--white);
+  border: 2px solid var(--alu-2);
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-stretch: 100%;
+  line-height: 1.25;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.opt:hover .opt__box {
+  border-color: var(--ink);
+}
+.opt__mark {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--alu-2);
+  display: grid;
+  place-items: center;
+  color: transparent;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.opt__mark svg {
+  width: 13px;
+  height: 13px;
+}
+/* selecionado: borda e fundo vermelhos + marca de check (não depende só da cor) */
+.opt__in:checked + .opt__box {
+  border-color: var(--red);
+  background: #fdeeed;
+}
+.opt__in:checked + .opt__box .opt__mark {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+.opt__in:focus-visible + .opt__box {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+.flow {
+  margin-top: 26px;
+  padding-top: 26px;
+  border-top: 1px solid var(--alu-2);
+}
+.flow__t {
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  font-weight: 800;
+  font-stretch: 106%;
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
+}
+.flow > p {
+  max-width: 60ch;
+}
+.helper .form {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+}
+.flow__aside {
+  font-size: 0.95rem;
+  color: var(--mute);
+}
+.flow__aside a {
+  color: var(--ink);
+  font-weight: 700;
+}
+.flow__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+.flow__search > label {
+  display: block;
+  font-weight: 650;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+.cepform--light {
+  max-width: none;
+}
+.cepform--light input {
+  border-color: var(--alu-2);
+}
+.cepform--light input:focus {
+  border-color: var(--black);
+}
+@media (max-width: 560px) {
+  .helper__opts {
+    grid-template-columns: 1fr;
+  }
+  .opt__box {
+    min-height: 54px;
+  }
+  .flow__btns .btn,
+  .helper .form__send {
+    width: 100%;
+  }
+}
 
 /* formulário */
 .form {
@@ -2399,6 +2571,7 @@ main:focus {
   margin: 0 0 12px;
   display: grid;
   gap: 6px;
+  align-content: start;
 }
 .field--full {
   grid-column: 1 / -1;
@@ -2407,8 +2580,12 @@ main:focus {
   font-weight: 650;
   font-size: 0.95rem;
 }
+.field[hidden] {
+  display: none;
+}
 .field input,
-.field textarea {
+.field textarea,
+.field select {
   width: 100%;
   min-height: 48px;
   padding: 10px 14px;
@@ -2416,13 +2593,147 @@ main:focus {
   border-radius: var(--r-sm);
   background: var(--white);
 }
+.field select {
+  appearance: none;
+  padding-right: 40px;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%231d1f23' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center / 18px;
+  cursor: pointer;
+}
 .field input:focus,
-.field textarea:focus {
+.field textarea:focus,
+.field select:focus {
   outline: none;
   border-color: var(--black);
 }
+.field input:focus-visible,
+.field textarea:focus-visible,
+.field select:focus-visible {
+  box-shadow: 0 0 0 3px var(--amber);
+}
 .field [aria-invalid='true'] {
   border-color: var(--red);
+  background-color: #fff7f6;
+}
+.field__req {
+  color: var(--red-ink);
+}
+.field__opt {
+  font-weight: 500;
+  font-size: 0.88rem;
+  color: var(--mute);
+}
+.field__hint {
+  font-size: 0.86rem;
+  color: var(--mute);
+  line-height: 1.35;
+}
+.field__err {
+  font-size: 0.88rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: #a3150c;
+}
+.field__err:empty {
+  display: none;
+}
+/* grupos (WhatsApp ou e-mail; linhas de interesse) */
+.fgroup {
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 6px;
+}
+.fgroup legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+.fgroup .field {
+  margin-bottom: 0;
+}
+.checks__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 12px;
+  background: var(--white);
+  border: 2px solid var(--alu-2);
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--red);
+}
+.check:has(input:checked) {
+  border-color: var(--ink);
+}
+.form__more {
+  margin: 2px 0 14px;
+}
+.form__more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.form__more > summary::-webkit-details-marker {
+  display: none;
+}
+.form__more > summary::before {
+  content: '+';
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.form__more[open] > summary::before {
+  content: '−';
+}
+.form__more > summary:hover {
+  color: var(--red-ink);
+}
+.form__more > .form__grid {
+  padding-top: 8px;
+}
+.form[aria-busy='true'] .form__send {
+  cursor: progress;
+  opacity: 0.75;
+}
+/* Onde comprar: busca sem loja → pedir indicação */
+.indica {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: var(--r);
+  background: var(--alu);
+}
+.indica__q {
+  margin-bottom: 10px;
+}
+.indica .form {
+  padding: 18px 0 0;
 }
 .form__hp {
   position: absolute;
@@ -2448,7 +2759,8 @@ main:focus {
   color: #8a140c;
 }
 @media (max-width: 600px) {
-  .form__grid {
+  .form__grid,
+  .checks__list {
     grid-template-columns: 1fr;
   }
 }

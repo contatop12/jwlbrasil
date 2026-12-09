@@ -1,10 +1,10 @@
 /**
  * Worker da JWL Brasil. Os arquivos estáticos (dist/) saem direto do Cloudflare; o Worker só roda em:
- *  - POST /api/contato  → valida o formulário e repassa ao webhook configurado (FORM_WEBHOOK_URL)
+ *  - POST /api/contato  → valida o formulário do fluxo (motivo) e repassa ao webhook configurado (FORM_WEBHOOK_URL)
  *  - /produtos/?wpf_cat=… → 301 para a página de categoria (links antigos do WordPress)
  *  - /robots.txt          → bloqueia indexação nos domínios de pré-visualização (*.workers.dev)
  */
-import { telefoneBrasileiro, temLink } from './antispam.ts';
+import { DESTINOS, FLUXOS, formatar, isMotivo, resumir, validar } from '../shared/contato.ts';
 
 interface Env {
   ASSETS: Fetcher;
@@ -17,9 +17,6 @@ interface Env {
 
 const json = (status: number, body: unknown): Response =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
-
-const FIELDS = ['tipo', 'nome', 'telefone', 'email', 'produto', 'mensagem', 'pagina'] as const;
-const LIMITS: Record<(typeof FIELDS)[number], number> = { tipo: 20, nome: 120, telefone: 30, email: 160, produto: 80, mensagem: 2000, pagina: 200 };
 
 const sameHost = (a: string, b: string): boolean => {
   try {
@@ -55,25 +52,43 @@ const contact = async (req: Request, env: Env): Promise<Response> => {
   }
   // robôs preenchem o campo escondido
   if (typeof data.empresa_site === 'string' && data.empresa_site.trim()) return json(200, { ok: true });
-  const clean: Record<string, string> = {};
-  for (const f of FIELDS) clean[f] = String(data[f] ?? '').trim().slice(0, LIMITS[f]);
-  if (!clean.nome || !clean.telefone || !clean.mensagem) return json(422, { ok: false, error: 'campos' });
-  if (clean.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean.email)) return json(422, { ok: false, error: 'email' });
-  if (!telefoneBrasileiro(clean.telefone!)) return json(422, { ok: false, error: 'telefone' });
-  // Link no que o visitante digita (nome, produto, mensagem) é spam: descarta com o mesmo "ok" das outras armadilhas.
-  // E-mail, página, landing, referrer e utm ficam de fora de propósito (podem ter URL de verdade).
-  if (temLink([clean.nome, clean.produto, clean.mensagem].join(' '))) {
-    console.warn(`[contato] descartado: link no texto (${req.cf?.country ?? '?'})`);
+  if (!isMotivo(data.motivo)) return json(422, { ok: false, error: 'motivo' });
+  const motivo = data.motivo;
+  // Só os campos do fluxo escolhido entram; o resto do corpo é ignorado.
+  const v = validar(motivo, data);
+  // Link no texto livre (nome, cidade, mensagem…) é spam: descarta com o mesmo "ok" das outras armadilhas.
+  // E-mail, empresa, site, página, landing, referrer e utm ficam de fora de propósito (podem ter URL de verdade).
+  if (Object.values(v.erros).includes('link')) {
+    console.warn(`[contato] descartado: link no texto (${motivo}, ${req.cf?.country ?? '?'})`);
     return json(200, { ok: true });
   }
-  if (!['contato', 'assistencia'].includes(clean.tipo!)) clean.tipo = 'contato';
+  if (!v.ok) return json(422, { ok: false, error: 'campos', campos: v.erros });
   if (!env.FORM_WEBHOOK_URL) return json(503, { ok: false, error: 'nao-configurado' });
+  const f = FLUXOS[motivo];
+  const e164 = (v.dados.whatsapp_e164 ?? v.dados.telefone_e164) as string | undefined;
   const r = await fetch(env.FORM_WEBHOOK_URL, {
     method: 'POST',
     headers: { 'content-type': 'application/json', ...(env.FORM_WEBHOOK_TOKEN ? { 'x-jwl-token': env.FORM_WEBHOOK_TOKEN } : {}) },
-    body: JSON.stringify({ ...clean, utm: cleanUtm(data.utm), landing: str(data.landing, 300), referrer: str(data.referrer, 300), origem: 'site', recebido_em: new Date().toISOString(), pais: req.cf?.country ?? null, cidade: req.cf?.city ?? null }),
-  });
-  return r.ok ? json(200, { ok: true }) : json(502, { ok: false, error: 'webhook' });
+    body: JSON.stringify({
+      motivo,
+      identificacao: f.identificacao,
+      destino: f.destino,
+      destino_email: DESTINOS[f.destino],
+      resumo: resumir(motivo, v.dados),
+      texto: formatar(motivo, v.dados),
+      dados: v.dados,
+      whatsapp_link: e164 ? `https://wa.me/${e164.slice(1)}` : null,
+      pagina: str(data.pagina, 200),
+      utm: cleanUtm(data.utm),
+      landing: str(data.landing, 300),
+      referrer: str(data.referrer, 300),
+      origem: 'site',
+      recebido_em: new Date().toISOString(),
+      geo_pais: req.cf?.country ?? null,
+      geo_cidade: req.cf?.city ?? null,
+    }),
+  }).catch(() => null);
+  return r?.ok ? json(200, { ok: true }) : json(502, { ok: false, error: 'webhook' });
 };
 
 export default {
