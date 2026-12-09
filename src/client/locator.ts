@@ -42,12 +42,20 @@ export default async (): Promise<void> => {
   rows.filter((r) => r[9] !== 0).forEach((r, i) => dots[i] && dotOf.set(r[0], dots[i]!));
   status.textContent = `${rows.length} lojas. Busque pelo CEP, cidade, nome da loja ou escolha um estado.`;
 
-  // Busca sem loja (nenhum resultado, ou CEP de cidade sem revenda): oferece pedir indicação à JWL.
+  // Busca sem loja (nenhum resultado, ou CEP de cidade sem revenda): oferece pedir indicação à JWL,
+  // por WhatsApp/e-mail com a cidade já na mensagem (modo atual) ou pelo formulário (FORMULARIOS_CONTATO).
   const indica = $('[data-indica]', root);
   const indicaBox = indica && $('#indica-form', indica);
   const indicaBtn = indica && $<HTMLButtonElement>('[data-indica-open]', indica);
   const offer = (on: boolean, pre: { cidade?: string; uf?: string } = {}): void => {
-    if (!indica || !indicaBox) return;
+    if (!indica) return;
+    if (!indicaBox) {
+      indica.hidden = !on;
+      if (!on) return;
+      const lugar = [pre.cidade, pre.uf].filter(Boolean).join('/');
+      $$<HTMLAnchorElement>('a[data-msg]', indica).forEach((a) => (a.href = a.dataset.base! + encodeURIComponent(a.dataset.msg!.replace('{lugar}', lugar))));
+      return;
+    }
     // quem já abriu o formulário não perde o que digitou numa nova busca
     if (!on && indicaBox.hidden) return void (indica.hidden = true);
     indica.hidden = false;

@@ -34,7 +34,7 @@ Site institucional e catálogo da JWL Brasil (microfones, mesas de som e áudio 
 | Lojas revendedoras (endereço, telefone, coordenadas) | `src/data/stores.json` |
 | Política de privacidade e termos | `src/data/legal.json` |
 | Páginas | `src/build/pages/*.ts` |
-| Cabeçalho, rodapé, `<head>`, ícones | `src/build/layout.ts` |
+| Cabeçalho, rodapé, `<head>` | `src/build/layout.ts` (ícones em `src/build/icons.ts`) |
 | Componentes (cards, FAQ, mapa, CTA) | `src/build/components.ts` |
 | Dados estruturados (JSON-LD) | `src/build/schema.ts` |
 | sitemap, robots.txt, llms.txt, `_headers`, `_redirects` | `src/build/seo-files.ts` |
@@ -43,7 +43,8 @@ Site institucional e catálogo da JWL Brasil (microfones, mesas de som e áudio 
 | Microfone 3D do topo (geometria, materiais, luz, interação) | `src/client/mic3d.ts` |
 | Fundo do topo (palco) | `assets-src/images/fundo/hero-palco.jpg` |
 | Worker (formulário `/api/contato`, redirecionamentos) | `src/worker/index.ts` |
-| Fluxos de contato: campos, opções, validação, eventos | `src/shared/contato.ts` (HTML em `src/build/forms.ts`) |
+| Contato e botão flutuante: opções, mensagens prontas de WhatsApp/e-mail, eventos de clique | `src/build/forms.ts` (`CANAIS`) |
+| Formulários (desligados na Contato): campos, validação, eventos de envio | `src/shared/contato.ts` (HTML em `src/build/forms.ts`) |
 
 **Topo da home:** o microfone é desenhado em WebGL2 sem biblioteca (~10 kB): a geometria sai de um perfil de revolução no próprio código, então não há arquivo de modelo para baixar. Ele gira, inclina com o ponteiro, pode ser arrastado e acende a grade com a voz no "Teste com a sua voz". Com movimento reduzido fica parado; sem WebGL2 (ou sem JavaScript) aparece a foto do U-585. O fundo é uma imagem de palco gerada por IA (Codex), servida em AVIF de ~20 kB com baixa opacidade.
 
@@ -52,6 +53,27 @@ Site institucional e catálogo da JWL Brasil (microfones, mesas de som e áudio 
 **Novo produto:** adicione o objeto em `products.json` (use um produto existente como modelo). URL, ficha técnica, FAQ, JSON-LD, sitemap e llms.txt são gerados automaticamente.
 
 **Nova loja:** adicione em `stores.json` com `lat`/`lng` (para aparecer no mapa e na busca por proximidade).
+
+## Contato: WhatsApp e e-mail com mensagem pronta
+
+A página **Contato** e o **botão flutuante** (“Fale conosco”, em todas as páginas) mostram as mesmas seis opções de “Como podemos ajudar?”. Escolhida a opção, aparecem os botões **WhatsApp** e **e-mail** com a mensagem já escrita para aquele assunto; a pessoa completa e envia pelo próprio app. Textos, mensagens, destinatário e evento de cada opção ficam em `CANAIS`, em `src/build/forms.ts`. Sem JavaScript, o botão flutuante abre o WhatsApp direto.
+
+| Opção | WhatsApp / e-mail para | Evento de clique |
+| --- | --- | --- |
+| Quero comprar para revender | (11) 99850-2939 / vendas@ | `jwl_novo_revendedor_clique` |
+| Já revendo JWL | (11) 99850-2939 / vendas@ | `jwl_revendedor_atual_clique` |
+| Quero encontrar uma loja | busca em `/lojas/` ou pedido de indicação: (11) 99850-2939 / vendas@ | `jwl_encontrar_loja_clique`, `jwl_indicacao_loja_clique` |
+| Dúvida sobre um produto | (11) 99850-2939 / vendas@ | `jwl_duvida_produto_clique` |
+| Assistência técnica ou garantia | (11) 99850-2939 / assistencia@ | `jwl_assistencia_clique` |
+| Parcerias e outros assuntos | (11) 99850-2939 / vendas@ | `jwl_parceria_clique` |
+
+Em Onde comprar, quando a busca não acha loja, aparecem os botões “Pedir indicação” (WhatsApp/e-mail) com a cidade buscada já na mensagem.
+
+Link direto para campanhas: `https://jwlbrasil.com.br/contato/?assunto=revenda` abre a página com “Quero comprar para revender” marcado e os botões à vista; UTMs e gclid na mesma URL continuam valendo. Outras chaves: `revendedor`, `loja`, `duvida`, `assistencia`, `parceria`.
+
+### Reativar os formulários
+
+Os formulários completos de cada fluxo continuam no código, configurados e testados (validação, envio ao webhook do n8n, planilha de leads e eventos de envio confirmado). Para voltar a usá-los na página Contato e na indicação de loja, troque `FORMULARIOS_CONTATO` para `true` em `src/build/forms.ts` e publique (`npm run deploy`). O botão flutuante continua com WhatsApp/e-mail. A página **Assistência técnica** sempre usa o formulário dela (chamado → assistencia@).
 
 ## Formulários
 
@@ -70,16 +92,16 @@ Campos, opções e regras de cada fluxo ficam em `src/shared/contato.ts`, usado 
 
 | Onde | Opção / formulário | `motivo` | Identificação | `destino` → e-mail |
 | --- | --- | --- | --- | --- |
-| Contato | Quero comprar para revender | `novo_revendedor` | Novo revendedor | `comercial` → vendas@ |
-| Contato | Já revendo JWL | `revendedor_atual` | Revendedor atual | `comercial` → vendas@ |
+| Contato* | Quero comprar para revender | `novo_revendedor` | Novo revendedor | `comercial` → vendas@ |
+| Contato* | Já revendo JWL | `revendedor_atual` | Revendedor atual | `comercial` → vendas@ |
 | Contato | Quero encontrar uma loja | — (leva para `/lojas/`) | | |
-| Onde comprar (busca sem loja) | Pedir indicação de loja | `indicacao_loja` | Indicação de loja | `contato` → vendas@ |
-| Contato | Dúvida sobre um produto | `duvida_produto` | Dúvida sobre produto | `contato` → vendas@ |
+| Onde comprar (busca sem loja)* | Pedir indicação de loja | `indicacao_loja` | Indicação de loja | `contato` → vendas@ |
+| Contato* | Dúvida sobre um produto | `duvida_produto` | Dúvida sobre produto | `contato` → vendas@ |
 | Contato | Assistência técnica ou garantia | — (WhatsApp/e-mail da assistência) | | |
-| Contato | Parcerias e outros assuntos | `parceria` | Parcerias e outros assuntos | `contato` → vendas@ |
+| Contato* | Parcerias e outros assuntos | `parceria` | Parcerias e outros assuntos | `contato` → vendas@ |
 | Assistência técnica | Abrir um chamado | `assistencia` | Assistência técnica | `assistencia` → assistencia@ |
 
-Link direto para campanhas: `https://jwlbrasil.com.br/contato/?assunto=revenda` abre a página com “Quero comprar para revender” marcado e o cadastro à vista; UTMs e gclid na mesma URL continuam valendo. Outras chaves: `revendedor`, `loja`, `duvida`, `assistencia`, `parceria`.
+\* Só com `FORMULARIOS_CONTATO = true`; hoje essas opções usam WhatsApp/e-mail.
 
 ### O que o webhook recebe
 
@@ -109,20 +131,22 @@ Telefone sai normalizado (DDD válido, sem números repetidos), e-mail validado,
 
 ### Medição (GA4 / Google Ads)
 
-Eventos enviados pela tag do Google (`src/client/analytics.ts`), sem nome, telefone, e-mail, empresa, CNPJ ou texto livre. Os de envio só disparam depois que a API confirma o recebimento, uma vez por envio. Quem tocou em “Não quero” no aviso de cookies não gera evento.
+Eventos enviados pela tag do Google (`src/client/analytics.ts`), sem nome, telefone, e-mail, empresa, CNPJ ou texto livre. Quem tocou em “Não quero” no aviso de cookies não gera evento. Qualquer link com `data-track="evento"` (e `data-track-<parâmetro>="valor"`) é medido no clique, em qualquer página (`src/client/core.ts`).
+
+**Cliques (modo atual, WhatsApp/e-mail):** os eventos da tabela de opções acima, com `canal` (`whatsapp` ou `email`) e `origem` (`contato`, `botao_flutuante` ou `lojas_sem_resultado`). `jwl_encontrar_loja_clique` leva `origem` `contato_loja` (com `com_busca`), `contato_duvida` ou `botao_flutuante`. O clique mostra a intenção; a mensagem em si é enviada fora do site.
+
+**Envios (só com os formulários ligados):** disparam depois que a API confirma o recebimento, uma vez por envio.
 
 | Evento | Quando | Parâmetros |
 | --- | --- | --- |
 | `jwl_novo_revendedor_enviado` | cadastro de revendedor confirmado | `motivo`, `tipo_operacao`, `uf` |
 | `jwl_revendedor_atual_enviado` | mensagem do revendedor atual confirmada | `motivo`, `assunto` |
-| `jwl_encontrar_loja_clique` | clique para Onde comprar na página Contato | `origem` (`contato_loja` ou `contato_duvida`), `com_busca` |
 | `jwl_indicacao_loja_enviada` | pedido de indicação confirmado (Onde comprar) | `motivo`, `uf` |
 | `jwl_duvida_produto_enviada` | dúvida confirmada | `motivo` |
-| `jwl_assistencia_clique` | botão de assistência na página Contato | `canal` (`whatsapp` ou `email`) |
 | `jwl_parceria_enviada` | mensagem de parceria confirmada | `motivo` |
 | `jwl_assistencia_chamado_enviado` | chamado da página Assistência técnica confirmado | `motivo` |
 
-**Conversão primária da campanha de novos revendedores no Google Ads: `jwl_novo_revendedor_enviado`.** No GA4, marque-o como evento-chave (Administrador → Eventos) e importe-o no Google Ads (Metas → Conversões → Importar → Google Analytics 4) como ação **principal** da campanha de captação de revendedores. Os demais ficam como secundários (medem atendimento e navegação, sem otimizar lance). Para o relatório mostrar `tipo_operacao` e `uf`, cadastre-os como dimensões personalizadas de evento no GA4.
+**Conversão primária da campanha de novos revendedores no Google Ads: `jwl_novo_revendedor_clique`** enquanto a Contato usar WhatsApp/e-mail (passa a ser `jwl_novo_revendedor_enviado` se os formulários forem reativados; troque a ação principal no Google Ads junto). No GA4, marque-o como evento-chave (Administrador → Eventos) e importe-o no Google Ads (Metas → Conversões → Importar → Google Analytics 4) como ação **principal** da campanha de captação de revendedores. Os demais ficam como secundários (medem atendimento e navegação, sem otimizar lance). Para o relatório separar `canal` e `origem` (e, com formulários, `tipo_operacao` e `uf`), cadastre-os como dimensões personalizadas de evento no GA4.
 
 ## SEO, GEO e AEO
 

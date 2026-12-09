@@ -1,5 +1,6 @@
 import { $, $$, revealActiveChip, store } from './util.ts';
 import { captureAttribution } from './attribution.ts';
+import { track } from './analytics.ts';
 
 const GTAG = 'GT-P84MMDT';
 
@@ -158,6 +159,78 @@ const cepForms = (): void => {
   );
 };
 
+/** data-track="evento" + data-track-<param>="valor" em qualquer link do site vira evento no clique. */
+const medirLinks = (): void => {
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-track]');
+    if (!a) return;
+    const p: Record<string, string> = {};
+    for (const [k, v] of Object.entries(a.dataset)) if (k.startsWith('track') && k !== 'track' && v) p[k.slice(5).toLowerCase()] = v;
+    track(a.dataset.track!, p, true);
+  });
+};
+
+/** Botão flutuante: abre o painel "Como podemos ajudar?"; sem JS, o mesmo link abre o WhatsApp direto. */
+const fab = (): void => {
+  const root = $('[data-fab]');
+  const toggle = root && $<HTMLAnchorElement>('[data-fab-toggle]', root);
+  const panel = root && $('[data-fab-panel]', root);
+  const opts = panel && $('[data-fab-opts]', panel);
+  if (!root || !toggle || !panel || !opts) return;
+  const flows = $$<HTMLElement>('[data-fab-flow]', panel);
+  const title = $('.fab__t', panel)!;
+  let escolhida: HTMLElement | null = null;
+  toggle.setAttribute('role', 'button');
+  toggle.setAttribute('aria-haspopup', 'dialog');
+  toggle.setAttribute('aria-controls', panel.id);
+  toggle.setAttribute('aria-expanded', 'false');
+
+  const passo = (key?: string): void => {
+    opts.hidden = !!key;
+    flows.forEach((f) => (f.hidden = f.dataset.fabFlow !== key));
+  };
+  const aberto = (): boolean => toggle.getAttribute('aria-expanded') === 'true';
+  const abrir = (on: boolean, devolverFoco = true): void => {
+    if (on === aberto()) return;
+    panel.hidden = !on;
+    toggle.setAttribute('aria-expanded', String(on));
+    if (on) {
+      passo();
+      title.focus();
+    } else if (devolverFoco) toggle.focus();
+  };
+
+  toggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    abrir(!aberto());
+  });
+  toggle.addEventListener('keydown', (e) => {
+    if (e.key === ' ') {
+      e.preventDefault();
+      abrir(!aberto());
+    }
+  });
+  panel.addEventListener('click', (e) => {
+    const t = e.target as Element;
+    const opt = t.closest<HTMLButtonElement>('[data-fab-opt]');
+    if (opt) {
+      escolhida = opt;
+      passo(opt.dataset.fabOpt);
+      $<HTMLElement>(`[data-fab-flow="${opt.dataset.fabOpt}"] .fab__ft`, panel)?.focus();
+    } else if (t.closest('[data-fab-back]')) {
+      passo();
+      (escolhida ?? title).focus();
+    } else if (t.closest('[data-fab-close]')) abrir(false);
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && aberto()) abrir(false);
+  });
+  // toque fora do painel fecha sem roubar o foco de onde a pessoa clicou
+  document.addEventListener('click', (e) => {
+    if (aberto() && !root.contains(e.target as Node)) abrir(false, false);
+  });
+};
+
 export const initCore = (): void => {
   captureAttribution();
   header();
@@ -166,4 +239,6 @@ export const initCore = (): void => {
   consent();
   prefill();
   cepForms();
+  medirLinks();
+  fab();
 };

@@ -1,6 +1,6 @@
 /**
  * Página Contato: seletor "Como podemos ajudar?" (mostra só o fluxo escolhido), link direto ?assunto=… para
- * campanhas (ex.: /contato/?assunto=revenda) e medição dos atalhos para lojas e assistência.
+ * campanhas (ex.: /contato/?assunto=revenda) e medição da busca de loja.
  */
 import { $, $$ } from './util.ts';
 import { track } from './analytics.ts';
@@ -50,20 +50,13 @@ const seletor = (root: HTMLElement): void => {
   if (!alvo) return;
   alvo.checked = true;
   const panel = show(alvo.value, false);
-  // link de campanha: se o formulário abriu abaixo da dobra (celular, telas baixas), rola até o card,
-  // deixando à vista a opção marcada e o começo do formulário
+  // link de campanha: se o painel abriu abaixo da dobra (celular, telas baixas), rola até o card,
+  // deixando à vista a opção marcada e o começo do painel
   if (doLink && panel && panel.getBoundingClientRect().top > innerHeight * 0.7) root.scrollIntoView({ block: 'start' });
 };
 
-/** data-track="evento" + data-track-<param>="valor" nos links; a busca de loja mede o envio. */
+/** Envio da busca de loja do painel "Quero encontrar uma loja" (cliques em links com data-track: core.ts). */
 const medir = (): void => {
-  document.addEventListener('click', (e) => {
-    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-track]');
-    if (!a) return;
-    const p: Record<string, string> = {};
-    for (const [k, v] of Object.entries(a.dataset)) if (k.startsWith('track') && k !== 'track' && v) p[k.slice(5).toLowerCase()] = v;
-    track(a.dataset.track!, p, true);
-  });
   $$<HTMLFormElement>('form[data-store-search]').forEach((f) =>
     f.addEventListener('submit', (e) => {
       const q = (f.elements.namedItem('q') as HTMLInputElement | null)?.value.trim() ?? '';

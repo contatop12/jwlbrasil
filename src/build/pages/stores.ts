@@ -2,7 +2,7 @@ import { categories, company, UF_NAMES, UF_PREP } from '../../data/site.ts';
 import { html } from '../../shared/html.ts';
 import { categoryUrl, nearby, stateUrl, stores, storesIn, storeUrl, ufsWithStores, type Store } from '../catalog.ts';
 import { brazilMap, faqBlock, pinMap, supportBand } from '../components.ts';
-import { indicacaoForm } from '../forms.ts';
+import { FORMULARIOS_CONTATO, indicacaoLoja } from '../forms.ts';
 import { breadcrumbs, icon, type Page } from '../layout.ts';
 import { faqSchema, itemList, storePlace, webPage } from '../schema.ts';
 
@@ -35,7 +35,7 @@ export const storesPage = (o: { og: string; dataUrl: string }): Page => {
       crumbs,
       head: html`<link rel="preload" href="${o.dataUrl}" as="fetch" crossorigin>`,
       schema: [webPage('CollectionPage', '/lojas/', title, description), faqSchema(storesFaq)],
-      modules: ['locator', 'form', 'reveal'],
+      modules: FORMULARIOS_CONTATO ? ['locator', 'form', 'reveal'] : ['locator', 'reveal'],
     },
     body: html`<section class="phead wrap">
   ${breadcrumbs(crumbs)}
@@ -61,7 +61,7 @@ export const storesPage = (o: { og: string; dataUrl: string }): Page => {
     </form>
     <p class="locator__status" data-locator-status aria-live="polite">Escolha um estado no mapa ou faça uma busca.</p>
     <ol class="stores" data-locator-list></ol>
-    ${indicacaoForm()}
+    ${indicacaoLoja()}
   </div>
   <div class="locator__map">${brazilMap({ interactive: true, id: 'mapa-lojas' })}</div>
 </section>

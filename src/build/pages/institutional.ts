@@ -4,7 +4,7 @@ import { categories, company, counterfeitTips, FOUNDED, fullAddress, supportFaq,
 import { attrs, html, slugify } from '../../shared/html.ts';
 import { byCategory, categoryUrl, highlights, productBySlug, products, productUrl, stores, ufsWithStores } from '../catalog.ts';
 import { ctaStores, faqBlock, reviewsBlock } from '../components.ts';
-import { assistenciaForm, contactHelper } from '../forms.ts';
+import { assistenciaForm, contactHelper, FORMULARIOS_CONTATO } from '../forms.ts';
 import { picture } from '../images.ts';
 import { breadcrumbs, icon, type Page } from '../layout.ts';
 import { faqSchema, webPage } from '../schema.ts';
@@ -122,7 +122,7 @@ export const contactPage = (o: { og: string }): Page => {
   const description = `Fale com a JWL Brasil: telefone ${company.phone.display}, e-mail ${company.emails.vendas} e endereço no Cambuci, São Paulo. Envie sua mensagem pelo formulário.`;
   const crumbs = crumbsFor('Contato', '/contato/');
   return {
-    meta: { path: '/contato/', title, description, og: o.og, crumbs, schema: [webPage('ContactPage', '/contato/', title, description)], modules: ['contato', 'form'] },
+    meta: { path: '/contato/', title, description, og: o.og, crumbs, schema: [webPage('ContactPage', '/contato/', title, description)], modules: FORMULARIOS_CONTATO ? ['contato', 'form'] : ['contato'] },
     body: html`<section class="phead wrap">
   ${breadcrumbs(crumbs)}
   <h1 class="h1">Fale com a JWL Brasil</h1>
