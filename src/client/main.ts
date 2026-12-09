@@ -10,6 +10,7 @@ const loaders: Record<string, () => Promise<{ default: () => void }>> = {
   video: () => import('./video.ts'),
   locator: () => import('./locator.ts'),
   form: () => import('./form.ts'),
+  contato: () => import('./contato.ts'),
   print: () => import('./print.ts'),
 };
 

@@ -1,31 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { categories, company, counterfeitTips, FOUNDED, fullAddress, supportFaq, waLink, YEARS } from '../../data/site.ts';
-import { attrs, html, slugify, type Safe } from '../../shared/html.ts';
+import { attrs, html, slugify } from '../../shared/html.ts';
 import { byCategory, categoryUrl, highlights, productBySlug, products, productUrl, stores, ufsWithStores } from '../catalog.ts';
-import { ctaStores, faqBlock, reviewsBlock, supportBand } from '../components.ts';
+import { ctaStores, faqBlock, reviewsBlock } from '../components.ts';
+import { assistenciaForm, contactHelper } from '../forms.ts';
 import { picture } from '../images.ts';
 import { breadcrumbs, icon, type Page } from '../layout.ts';
 import { faqSchema, webPage } from '../schema.ts';
 
 const crumbsFor = (name: string, path: string) => [{ name: 'Início', path: '/' }, { name, path }];
-
-const contactForm = (kind: 'contato' | 'assistencia', title: string): Safe => html`<form class="form" data-form="${kind}" action="/api/contato" method="post" novalidate>
-  <h2 class="h3">${title}</h2>
-  <input type="hidden" name="tipo" value="${kind}">
-  <div class="form__hp" aria-hidden="true"><label>Não preencha<input name="empresa_site" tabindex="-1" autocomplete="off"></label></div>
-  <div class="form__grid">
-    <p class="field"><label for="${kind}-nome">Nome <span aria-hidden="true">*</span></label><input id="${kind}-nome" name="nome" required autocomplete="name" maxlength="120"></p>
-    <p class="field"><label for="${kind}-tel">WhatsApp ou telefone <span aria-hidden="true">*</span></label><input id="${kind}-tel" name="telefone" type="tel" required autocomplete="tel" inputmode="tel" maxlength="30" placeholder="(11) 99999-9999"></p>
-    <p class="field"><label for="${kind}-email">E-mail</label><input id="${kind}-email" name="email" type="email" autocomplete="email" maxlength="160"></p>
-    <p class="field"><label for="${kind}-prod">${kind === 'assistencia' ? 'Modelo do produto' : 'Produto de interesse (opcional)'}</label><input id="${kind}-prod" name="produto" list="modelos" maxlength="80" data-prefill-product></p>
-    <p class="field field--full"><label for="${kind}-msg">${kind === 'assistencia' ? 'O que está acontecendo com o equipamento?' : 'Mensagem'} <span aria-hidden="true">*</span></label><textarea id="${kind}-msg" name="mensagem" required rows="5" maxlength="2000"></textarea></p>
-  </div>
-  <datalist id="modelos">${products.map((p) => html`<option value="${p.name}">`)}</datalist>
-  <p class="form__lgpd">Usamos seus dados só para responder a este contato, conforme a <a href="/politica-de-privacidade/">Política de privacidade</a>.</p>
-  <button class="btn btn--red btn--lg" type="submit" data-form-submit>Enviar mensagem</button>
-  <div class="form__status" data-form-status role="status" aria-live="polite"></div>
-</form>`;
 
 export const aboutPage = (o: { og: string; photo: string; videoPoster: string }): Page => {
   const title = `Sobre a JWL Brasil — áudio profissional desde ${FOUNDED}`;
@@ -126,7 +110,7 @@ export const supportPage = (o: { og: string }): Page => {
     <address class="visit__addr">${icon('pin')}<span>${fullAddress}</span></address>
     <p><a class="btn btn--ghost btn--sm" href="${company.mapsUrl}" rel="noopener" target="_blank">Abrir no mapa</a></p>
   </div>
-  ${contactForm('assistencia', 'Abrir um chamado')}
+  ${assistenciaForm()}
 </section>
 ${faqBlock(supportFaq, 'Dúvidas sobre garantia e assistência')}
 ${reviewsBlock()}`,
@@ -138,20 +122,20 @@ export const contactPage = (o: { og: string }): Page => {
   const description = `Fale com a JWL Brasil: telefone ${company.phone.display}, e-mail ${company.emails.vendas} e endereço no Cambuci, São Paulo. Envie sua mensagem pelo formulário.`;
   const crumbs = crumbsFor('Contato', '/contato/');
   return {
-    meta: { path: '/contato/', title, description, og: o.og, crumbs, schema: [webPage('ContactPage', '/contato/', title, description)], modules: ['form'] },
+    meta: { path: '/contato/', title, description, og: o.og, crumbs, schema: [webPage('ContactPage', '/contato/', title, description)], modules: ['contato', 'form'] },
     body: html`<section class="phead wrap">
   ${breadcrumbs(crumbs)}
   <h1 class="h1">Fale com a JWL Brasil</h1>
-  <p class="phead__lead">Dúvidas sobre produtos, revenda ou parcerias: escolha o canal mais prático para você.</p>
+  <p class="phead__lead">Quer revender nossos equipamentos, encontrar uma loja ou tirar uma dúvida? Selecione como podemos ajudar.</p>
 </section>
 <section class="contact wrap">
-  <ul class="contact__ways">
+  ${contactHelper()}
+  <ul class="contact__ways" aria-label="Canais de atendimento">
     <li><span>${icon('phone')}</span><div><h2 class="h3">Telefone</h2><p><a href="tel:${company.phone.e164}">${company.phone.display}</a></p></div></li>
     <li><span>${icon('mail')}</span><div><h2 class="h3">Vendas e revendas</h2><p><a href="mailto:${company.emails.vendas}">${company.emails.vendas}</a></p></div></li>
     <li><span>${icon('wrench')}</span><div><h2 class="h3">Suporte técnico</h2><p><a href="${waLink('Olá! Preciso de suporte técnico para um produto JWL.')}" rel="noopener" target="_blank">WhatsApp ${company.whatsapp.display}</a><br><a href="mailto:${company.emails.assistencia}">${company.emails.assistencia}</a></p></div></li>
     <li><span>${icon('pin')}</span><div><h2 class="h3">Endereço</h2><address><a href="${company.mapsUrl}" rel="noopener" target="_blank">${fullAddress}</a></address></div></li>
   </ul>
-  ${contactForm('contato', 'Envie uma mensagem')}
 </section>
 ${ctaStores('Quer comprar? Veja a loja mais próxima')}`,
   };
@@ -227,7 +211,7 @@ export const legalPage = (slug: 'politica-de-privacidade' | 'termos-de-uso', o: 
   const isHead = (b: { t: string; x: string }): boolean => /^h[2-4]$/.test(b.t) || (b.t === 'p' && b.x.length < 70 && !/[.:;]$/.test(b.x));
   const extra =
     slug === 'politica-de-privacidade'
-      ? html`<h2 id="cookies">Cookies e medição de audiência</h2><p>Este site usa o Google Analytics para medir visitas e melhorar o conteúdo. A medição começa quando você entra no site. Se você tocar em “Não quero” no aviso de cookies, a medição é interrompida, os cookies de medição são apagados e não voltamos a carregá-la nas próximas visitas. A escolha fica guardada por 12 meses; para mudá-la, limpe os dados do site no seu navegador.</p><h2>Formulários</h2><p>Os dados enviados pelos formulários de contato e assistência (nome, telefone, e-mail, produto e mensagem) são usados exclusivamente para responder à sua solicitação. Para exercer seus direitos previstos na LGPD, escreva para ${company.emails.vendas}.</p>`
+      ? html`<h2 id="cookies">Cookies e medição de audiência</h2><p>Este site usa o Google Analytics para medir visitas e melhorar o conteúdo. A medição começa quando você entra no site. Se você tocar em “Não quero” no aviso de cookies, a medição é interrompida, os cookies de medição são apagados e não voltamos a carregá-la nas próximas visitas. A escolha fica guardada por 12 meses; para mudá-la, limpe os dados do site no seu navegador.</p><h2>Formulários</h2><p>Os dados enviados pelos formulários de contato, cadastro de revendedor, indicação de loja e assistência (nome, WhatsApp ou telefone, e-mail, empresa, CNPJ, cidade e UF, site ou Instagram, produto e mensagem, conforme o formulário) são usados exclusivamente para responder à sua solicitação. Para exercer seus direitos previstos na LGPD, escreva para ${company.emails.vendas}.</p>`
       : html``;
   return {
     meta: { path, title, description, og: o.og, crumbs, schema: [webPage('WebPage', path, title, description)], modules: [] },
