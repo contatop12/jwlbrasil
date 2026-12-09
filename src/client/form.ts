@@ -1,6 +1,7 @@
 /** Formulários de contato e assistência: envia para /api/contato; se o envio falhar, oferece WhatsApp/e-mail já preenchidos. */
 import { $, $$, escapeHtml } from './util.ts';
 import { getAttribution } from './attribution.ts';
+import { telefoneBrasileiro } from '../worker/antispam.ts';
 
 const WA = '5511998502939';
 
@@ -18,6 +19,14 @@ export default (): void => {
         status.classList.add('is-error');
         status.textContent = 'Preencha nome, telefone e mensagem para enviar.';
         invalid[0]!.focus();
+        return;
+      }
+      const tel = $<HTMLInputElement>('[name=telefone]', form);
+      if (tel && !telefoneBrasileiro(tel.value)) {
+        tel.setAttribute('aria-invalid', 'true');
+        status.classList.add('is-error');
+        status.textContent = 'Confira o telefone: informe DDD + número válido.';
+        tel.focus();
         return;
       }
       const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;

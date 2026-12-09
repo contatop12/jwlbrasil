@@ -4,6 +4,8 @@
  *  - /produtos/?wpf_cat=… → 301 para a página de categoria (links antigos do WordPress)
  *  - /robots.txt          → bloqueia indexação nos domínios de pré-visualização (*.workers.dev)
  */
+import { telefoneBrasileiro, temLink } from './antispam.ts';
+
 interface Env {
   ASSETS: Fetcher;
   /** URL do webhook (n8n, Make, CRM…) que recebe os contatos. Sem ela, a API responde 503 e o site oferece WhatsApp/e-mail. */
@@ -57,6 +59,13 @@ const contact = async (req: Request, env: Env): Promise<Response> => {
   for (const f of FIELDS) clean[f] = String(data[f] ?? '').trim().slice(0, LIMITS[f]);
   if (!clean.nome || !clean.telefone || !clean.mensagem) return json(422, { ok: false, error: 'campos' });
   if (clean.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean.email)) return json(422, { ok: false, error: 'email' });
+  if (!telefoneBrasileiro(clean.telefone!)) return json(422, { ok: false, error: 'telefone' });
+  // Link no que o visitante digita (nome, produto, mensagem) é spam: descarta com o mesmo "ok" das outras armadilhas.
+  // E-mail, página, landing, referrer e utm ficam de fora de propósito (podem ter URL de verdade).
+  if (temLink([clean.nome, clean.produto, clean.mensagem].join(' '))) {
+    console.warn(`[contato] descartado: link no texto (${req.cf?.country ?? '?'})`);
+    return json(200, { ok: true });
+  }
   if (!['contato', 'assistencia'].includes(clean.tipo!)) clean.tipo = 'contato';
   if (!env.FORM_WEBHOOK_URL) return json(503, { ok: false, error: 'nao-configurado' });
   const r = await fetch(env.FORM_WEBHOOK_URL, {
