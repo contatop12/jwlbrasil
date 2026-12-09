@@ -85,6 +85,12 @@ Link direto para campanhas: `https://jwlbrasil.com.br/contato/?assunto=revenda` 
 
 ```jsonc
 {
+  // campos que o fluxo do n8n «Sites P12 — Formulários → Planilhas de Leads» já lê (não remover sem ajustar o n8n)
+  "nome": "…", "email": "", "telefone": "+5519987654321", "tipo": "contato",   // tipo: contato | assistencia
+  "produto": "", "mensagem": "Novo revendedor — Loja X — Campinas/SP",           // resumo + mensagem digitada
+  "cidade": "São Paulo", "pais": "BR",                                           // geolocalização do IP (coluna «Cidade (IP)»)
+  "campos": { "Motivo": "Novo revendedor", "Empresa": "Loja X", "Tipo de operação": "Loja física", "Cidade": "Campinas", "UF": "SP" },
+  // formato completo por fluxo
   "motivo": "novo_revendedor",
   "identificacao": "Novo revendedor",
   "destino": "comercial",                       // comercial | contato | assistencia

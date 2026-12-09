@@ -32,6 +32,18 @@ const cleanUtm = (v: unknown): Record<string, string> => {
   if (v && typeof v === 'object') for (const k of UTM_KEYS) { const x = (v as Record<string, unknown>)[k]; if (typeof x === 'string' && x.trim()) out[k] = x.trim().slice(0, 200); }
   return out;
 };
+/** Campo do formulário → coluna da planilha de leads (nome, WhatsApp, e-mail, produto e mensagem já têm coluna própria). */
+const COLUNAS: Record<string, string> = {
+  empresa: 'Empresa',
+  operacao: 'Tipo de operação',
+  cidade: 'Cidade',
+  uf: 'UF',
+  cnpj: 'CNPJ',
+  site: 'Site ou Instagram',
+  linhas: 'Linhas de interesse',
+  assunto: 'Assunto',
+  pedido: 'Número do pedido',
+};
 const str = (v: unknown, max: number): string => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 const contact = async (req: Request, env: Env): Promise<Response> => {
@@ -65,18 +77,38 @@ const contact = async (req: Request, env: Env): Promise<Response> => {
   if (!v.ok) return json(422, { ok: false, error: 'campos', campos: v.erros });
   if (!env.FORM_WEBHOOK_URL) return json(503, { ok: false, error: 'nao-configurado' });
   const f = FLUXOS[motivo];
-  const e164 = (v.dados.whatsapp_e164 ?? v.dados.telefone_e164) as string | undefined;
+  const d = v.dados;
+  const e164 = (d.whatsapp_e164 ?? d.telefone_e164) as string | undefined;
+  const resumo = resumir(motivo, d);
+  // Campos fora das colunas padrão, com o nome da coluna da planilha (o n8n grava `campos` pelo nome).
+  const campos: Record<string, string> = { Motivo: f.identificacao };
+  for (const [k, col] of Object.entries(COLUNAS)) {
+    const x = d[k];
+    if (x) campos[col] = Array.isArray(x) ? x.join(', ') : x;
+  }
   const r = await fetch(env.FORM_WEBHOOK_URL, {
     method: 'POST',
     headers: { 'content-type': 'application/json', ...(env.FORM_WEBHOOK_TOKEN ? { 'x-jwl-token': env.FORM_WEBHOOK_TOKEN } : {}) },
     body: JSON.stringify({
+      // Formato que o fluxo do n8n «Sites P12 — Formulários → Planilhas de Leads» já lê para a JWL
+      // (colunas NOME, WhatsApp, EMAIL, Tipo, Produto, Mensagem, Cidade (IP)). Não remover sem ajustar o n8n.
+      nome: (d.nome as string | undefined) ?? '',
+      email: (d.email as string | undefined) ?? '',
+      telefone: e164 ?? '',
+      tipo: motivo === 'assistencia' ? 'assistencia' : 'contato',
+      produto: (d.produto as string | undefined) ?? '',
+      mensagem: d.mensagem ? `${resumo}\n\n${d.mensagem}` : resumo,
+      cidade: req.cf?.city ?? '',
+      pais: req.cf?.country ?? '',
+      campos,
+      // Formato completo por fluxo
       motivo,
       identificacao: f.identificacao,
       destino: f.destino,
       destino_email: DESTINOS[f.destino],
-      resumo: resumir(motivo, v.dados),
-      texto: formatar(motivo, v.dados),
-      dados: v.dados,
+      resumo,
+      texto: formatar(motivo, d),
+      dados: d,
       whatsapp_link: e164 ? `https://wa.me/${e164.slice(1)}` : null,
       pagina: str(data.pagina, 200),
       utm: cleanUtm(data.utm),
