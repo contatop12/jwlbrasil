@@ -99,11 +99,13 @@ export const llmsFull = (): string => {
   return out.join('\n\n') + '\n';
 };
 
+// HSTS sem includeSubDomains: cpanel., mail., autodiscover. e ftp. (hospedagem do e-mail) não têm HTTPS válido,
+// e o navegador bloquearia esses endereços sem opção de prosseguir.
 export const headers = (): string => `/*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
-  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Strict-Transport-Security: max-age=31536000
   Permissions-Policy: camera=(), payment=(), usb=(), geolocation=(self), microphone=(self)
   Cross-Origin-Opener-Policy: same-origin
   Content-Security-Policy: default-src 'self'; script-src 'self' 'inline-speculation-rules' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; media-src 'self'; connect-src 'self' https://viacep.com.br https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://www.youtube-nocookie.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
