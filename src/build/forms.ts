@@ -303,17 +303,35 @@ const PAINEIS: Record<OpcaoKey, () => Safe> = {
   parceria: fluxoParceria,
 };
 
-/** Card "Como podemos ajudar?": seis opções (radio) e o painel de cada uma, que só aparece quando ela é escolhida. */
-export const contactHelper = (): Safe => html`<div class="helper" data-helper>
+type Opcao = (typeof OPCOES)[number];
+
+/** Opção que abre um painel abaixo do card (radio). */
+const opcaoPainel = (o: Opcao): Safe => html`<label class="opt"><input class="opt__in" type="radio" name="assunto" value="${o.key}" aria-controls="fluxo-${o.key}"><span class="opt__box"><span class="opt__txt">${o.label}</span><span class="opt__mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m6 12.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></label>`;
+
+/** Opção que já abre o WhatsApp com a mensagem do assunto (modo atual). */
+const opcaoWhats = (o: Opcao): Safe => {
+  const c = CANAIS[o.key];
+  return html`<a class="opt opt--wa" href="${waLink(c.msg)}" rel="noopener" target="_blank" data-opt="${o.key}" data-track="${c.evento}" data-track-canal="whatsapp" data-track-origem="contato"><span class="opt__box"><span class="opt__txt">${o.label}<span class="sr"> (abre o WhatsApp)</span></span><span class="opt__wa" aria-hidden="true">${icon('whatsapp')}</span></span></a>`;
+};
+
+/**
+ * Card "Como podemos ajudar?". Modo atual: cinco opções abrem o WhatsApp direto e só "Quero encontrar uma loja"
+ * mostra um painel (busca de lojas e pedido de indicação). Com FORMULARIOS_CONTATO, as seis são radios e cada
+ * uma mostra o seu formulário.
+ */
+export const contactHelper = (): Safe => {
+  const painel = (o: Opcao): boolean => FORMULARIOS_CONTATO || o.key === 'loja';
+  return html`<div class="helper" data-helper>
   <h2 class="helper__t" id="ajuda">Como podemos ajudar?</h2>
-  <div class="helper__opts" role="radiogroup" aria-labelledby="ajuda">
-    ${OPCOES.map((o) => html`<label class="opt"><input class="opt__in" type="radio" name="assunto" value="${o.key}" aria-controls="fluxo-${o.key}"><span class="opt__box"><span class="opt__txt">${o.label}</span><span class="opt__mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m6 12.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></label>`)}
+  <div class="helper__opts"${attrs({ role: FORMULARIOS_CONTATO ? 'radiogroup' : 'group', 'aria-labelledby': 'ajuda' })}>
+    ${OPCOES.map((o) => (painel(o) ? opcaoPainel(o) : opcaoWhats(o)))}
   </div>
   <p class="sr" aria-live="polite" data-helper-live></p>
-  ${OPCOES.map((o) => html`<div class="flow" id="fluxo-${o.key}" data-flow="${o.key}" hidden>${FORMULARIOS_CONTATO ? PAINEIS[o.key]() : painelCanal(o.key)}</div>`)}
-  <noscript><p class="flow__aside">Para ver as opções, ative o JavaScript. Você também pode falar com a JWL pelos canais desta página.</p></noscript>
+  ${OPCOES.filter(painel).map((o) => html`<div class="flow" id="fluxo-${o.key}" data-flow="${o.key}" hidden>${FORMULARIOS_CONTATO ? PAINEIS[o.key]() : painelCanal(o.key)}</div>`)}
+  <noscript><p class="flow__aside">Sem JavaScript, a busca de lojas fica em <a href="/lojas/">Onde comprar</a>. As outras opções abrem o WhatsApp normalmente.</p></noscript>
 </div>
 ${FORMULARIOS_CONTATO ? modelosList() : ''}`;
+};
 
 // ---------- página Assistência técnica ----------
 

@@ -2491,6 +2491,34 @@ main:focus {
   outline: 3px solid var(--amber);
   outline-offset: 2px;
 }
+/* opções que abrem o WhatsApp direto: ícone do WhatsApp no lugar da marcação */
+a.opt,
+a.opt:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+a.opt:focus-visible {
+  outline: none;
+}
+a.opt:focus-visible .opt__box {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+.opt__wa {
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: #1faa53;
+}
+.opt__wa .i {
+  width: 24px;
+  height: 24px;
+}
+/* link de campanha (?assunto=revenda): destaca a opção, que abre o WhatsApp num toque */
+.opt.is-hi .opt__box {
+  border-color: var(--red);
+  background: #fdeeed;
+}
 .flow {
   margin-top: 26px;
   padding-top: 26px;

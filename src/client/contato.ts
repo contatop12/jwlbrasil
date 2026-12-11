@@ -45,6 +45,13 @@ const seletor = (root: HTMLElement): void => {
   const pedido = (new URLSearchParams(location.search).get('assunto') ?? '').trim().toLowerCase();
   const key = ALIAS[pedido] ?? pedido;
   const doLink = radios.find((r) => r.value === key);
+  // opção que leva direto ao WhatsApp (ex.: ?assunto=revenda): fica destacada, a um toque do WhatsApp
+  const atalho = key && !doLink ? $(`a[data-opt="${CSS.escape(key)}"]`, root) : null;
+  if (atalho) {
+    atalho.classList.add('is-hi');
+    if (atalho.getBoundingClientRect().top > innerHeight * 0.7) root.scrollIntoView({ block: 'start' });
+    return;
+  }
   // sem ?assunto= válido a página abre sem opção marcada (salvo o navegador restaurar uma escolha ao voltar)
   const alvo = doLink ?? radios.find((r) => r.checked);
   if (!alvo) return;
