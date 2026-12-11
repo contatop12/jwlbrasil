@@ -119,7 +119,7 @@ ${reviewsBlock()}`,
 
 export const contactPage = (o: { og: string }): Page => {
   const title = 'Contato JWL Brasil — telefone, e-mail e endereço';
-  const description = `Fale com a JWL Brasil: telefone ${company.phone.display}, e-mail ${company.emails.vendas} e endereço no Cambuci, São Paulo. Envie sua mensagem pelo formulário.`;
+  const description = `Fale com a JWL Brasil: telefone ${company.phone.display}, e-mail ${company.emails.vendas} e endereço no Cambuci, São Paulo. Escolha o assunto e fale com a equipe pelo WhatsApp.`;
   const crumbs = crumbsFor('Contato', '/contato/');
   return {
     meta: { path: '/contato/', title, description, og: o.og, crumbs, schema: [webPage('ContactPage', '/contato/', title, description)], modules: FORMULARIOS_CONTATO ? ['contato', 'form'] : ['contato'] },

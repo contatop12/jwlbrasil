@@ -10,7 +10,7 @@ import { icon } from './icons.ts';
 
 /**
  * Página Contato e indicação de loja (Onde comprar).
- *  false → cada opção mostra só os botões de WhatsApp e e-mail, com mensagem pronta para o assunto (modo atual).
+ *  false → cada opção mostra só o botão de WhatsApp, com mensagem pronta para o assunto (modo atual).
  *  true  → voltam os formulários completos de cada fluxo, já configurados e testados: validação no navegador e no
  *          Worker, envio ao webhook (n8n → planilha de leads) e eventos de envio confirmado.
  * Para reativar: troque para true e publique (npm run deploy). A página Assistência técnica mantém o formulário dela.
@@ -183,33 +183,26 @@ const fluxoParceria = (): Safe =>
 
 type OpcaoKey = (typeof OPCOES)[number]['key'];
 
-// ---------- modo atual: WhatsApp e e-mail com mensagem pronta por assunto ----------
+// ---------- modo atual: WhatsApp com mensagem pronta por assunto ----------
 
 interface Canal {
   titulo: string;
   texto: string;
   /** versão curta do texto, para o painel do botão flutuante */
   curto: string;
-  /** mensagem que já vai escrita no WhatsApp e no corpo do e-mail (a pessoa completa e pode editar) */
+  /** mensagem que já vai escrita no WhatsApp (a pessoa completa e pode editar) */
   msg: string;
-  assunto: string;
-  email: string;
-  /** evento de clique (com `canal` = whatsapp | email e `origem` = contato | botao_flutuante) */
+  /** evento de clique (com `canal` = whatsapp e `origem` = contato | botao_flutuante) */
   evento: string;
   wa?: string;
-  mail?: string;
   extra?: Safe;
 }
-
-const mailto = (to: string, subject: string, body: string): string => `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 const CANAIS: Record<OpcaoKey, Canal> = {
   revenda: {
     titulo: 'Quero revender JWL',
     texto: 'A venda direta da JWL é para lojistas, distribuidores e revendedores de todo o Brasil. Fale com a equipe comercial: a mensagem já vai pronta, é só completar com os dados da sua empresa.',
     msg: 'Olá! Quero revender produtos JWL.\nNome:\nEmpresa:\nCidade/UF:\nTipo de operação (loja física, loja online ou distribuidor):',
-    assunto: 'Quero revender produtos JWL',
-    email: company.emails.vendas,
     evento: 'jwl_novo_revendedor_clique',
     curto: `Lojistas, distribuidores e revendedores: fale com o comercial. A mensagem já vai pronta para você completar.`,
   },
@@ -217,8 +210,6 @@ const CANAIS: Record<OpcaoKey, Canal> = {
     titulo: 'Atendimento ao revendedor',
     texto: 'Pedidos, reposição, disponibilidade de produtos, entrega ou financeiro: fale com o comercial. Se tiver, informe o número do pedido.',
     msg: 'Olá! Já sou revendedor JWL e preciso de atendimento.\nEmpresa:\nAssunto (pedido, reposição, disponibilidade, entrega ou financeiro):\nNúmero do pedido (se tiver):',
-    assunto: 'Atendimento ao revendedor JWL',
-    email: company.emails.vendas,
     evento: 'jwl_revendedor_atual_clique',
     curto: `Pedidos, reposição, disponibilidade, entrega ou financeiro: fale com o comercial.`,
   },
@@ -226,19 +217,14 @@ const CANAIS: Record<OpcaoKey, Canal> = {
     titulo: 'Encontre uma loja JWL',
     texto: '',
     msg: 'Olá! Quero comprar produtos JWL e gostaria da indicação de uma loja na minha região.\nCidade/UF:\nProduto procurado:',
-    assunto: 'Indicação de loja JWL',
-    email: company.emails.vendas,
     evento: 'jwl_indicacao_loja_clique',
     curto: `Busque a revenda mais próxima pelo CEP ou cidade, ou peça à JWL a indicação de uma loja.`,
     wa: 'Pedir indicação no WhatsApp',
-    mail: 'Pedir por e-mail',
   },
   duvida: {
     titulo: 'Tire sua dúvida sobre um produto',
     texto: 'Conte o modelo do equipamento (nome ou código, se souber) e a sua dúvida.',
     msg: 'Olá! Tenho uma dúvida sobre um produto JWL.\nProduto ou modelo:\nMinha dúvida:',
-    assunto: 'Dúvida sobre produto JWL',
-    email: company.emails.vendas,
     evento: 'jwl_duvida_produto_clique',
     curto: `Conte o modelo do equipamento (nome ou código, se souber) e a sua dúvida.`,
     extra: html`<p class="flow__aside">Quer saber preço ou disponibilidade? Quem informa é a loja revendedora. <a href="/lojas/" data-track="jwl_encontrar_loja_clique" data-track-origem="contato_duvida">Encontrar loja</a></p>`,
@@ -247,33 +233,27 @@ const CANAIS: Record<OpcaoKey, Canal> = {
     titulo: 'Assistência técnica e garantia',
     texto: 'Informe o modelo do equipamento e descreva o problema. Se tiver a nota fiscal, deixe-a em mãos para o atendimento.',
     msg: ASSIST_MSG,
-    assunto: 'Assistência técnica — equipamento JWL',
-    email: company.emails.assistencia,
     evento: 'jwl_assistencia_clique',
     curto: `Informe o modelo do equipamento e descreva o problema. Garantia de ${company.warrantyMonths} meses, com conserto na fábrica.`,
     wa: 'Falar com a assistência no WhatsApp',
-    mail: 'Enviar e-mail à assistência',
     extra: html`<p class="flow__aside">Garantia de ${company.warrantyMonths} meses e conserto na fábrica. <a href="/assistencia-tecnica/">Veja como funciona a assistência</a></p>`,
   },
   parceria: {
     titulo: 'Parcerias e outros assuntos',
     texto: 'Conte quem você é e qual é o assunto. A equipe JWL encaminha para a área certa.',
     msg: 'Olá! Gostaria de falar com a JWL sobre parceria ou outro assunto.\nNome:\nEmpresa (se houver):\nAssunto:',
-    assunto: 'Parceria / outros assuntos — JWL',
-    email: company.emails.vendas,
     evento: 'jwl_parceria_clique',
     curto: `Conte quem você é e qual é o assunto. A equipe JWL encaminha para a área certa.`,
   },
 };
 
-/** Os dois botões de um assunto; `origem` vai no evento para separar a página Contato do botão flutuante. */
-const canais = (c: Canal, origem: string, cls: string, waCls = 'btn--red'): Safe => html`<a class="btn ${waCls} ${cls}" href="${waLink(c.msg)}" rel="noopener" target="_blank" data-track="${c.evento}" data-track-canal="whatsapp" data-track-origem="${origem}">${icon('whatsapp')}${c.wa ?? 'Enviar pelo WhatsApp'}</a>
-  <a class="btn btn--ghost ${cls}" href="${mailto(c.email, c.assunto, c.msg)}" data-track="${c.evento}" data-track-canal="email" data-track-origem="${origem}">${icon('mail')}${c.mail ?? 'Enviar por e-mail'}</a>`;
+/** Botão de WhatsApp de um assunto; `origem` vai no evento para separar a página Contato do botão flutuante. */
+const whatsBtn = (c: Canal, origem: string, cls: string, waCls = 'btn--red'): Safe => html`<a class="btn ${waCls} ${cls}" href="${waLink(c.msg)}" rel="noopener" target="_blank" data-track="${c.evento}" data-track-canal="whatsapp" data-track-origem="${origem}">${icon('whatsapp')}${c.wa ?? 'Enviar pelo WhatsApp'}</a>`;
 
 const botoes = (c: Canal): Safe => html`<div class="flow__btns">
-  ${canais(c, 'contato', 'btn--lg')}
+  ${whatsBtn(c, 'contato', 'btn--lg')}
 </div>
-<p class="flow__aside">WhatsApp ${company.whatsapp.display} · ${c.email}</p>`;
+<p class="flow__aside">WhatsApp ${company.whatsapp.display}</p>`;
 
 const painelCanal = (k: OpcaoKey): Safe => {
   const c = CANAIS[k];
@@ -285,7 +265,7 @@ const painelCanal = (k: OpcaoKey): Safe => {
 
 /**
  * Painel "Como podemos ajudar?" do botão flutuante: as mesmas seis opções da página Contato; cada uma mostra
- * WhatsApp e e-mail com a mensagem do assunto. Sem JavaScript, o botão abre o WhatsApp direto (src/client/core.ts).
+ * o WhatsApp com a mensagem do assunto. Sem JavaScript, o botão abre o WhatsApp direto (src/client/core.ts).
  */
 export const fabContato = (): Safe => html`<div class="fab" data-fab>
   <div class="fab__panel" id="fab-painel" role="dialog" aria-labelledby="fab-t" data-fab-panel hidden>
@@ -305,7 +285,7 @@ export const fabContato = (): Safe => html`<div class="fab" data-fab>
       <p class="fab__txt">${c.curto}</p>
       <div class="fab__btns">
         ${loja ? html`<a class="btn btn--red btn--sm" href="/lojas/" data-track="jwl_encontrar_loja_clique" data-track-origem="botao_flutuante">${icon('search')}Encontrar loja</a>` : ''}
-        ${canais(c, 'botao_flutuante', 'btn--sm', loja ? 'btn--ghost' : 'btn--red')}
+        ${whatsBtn(c, 'botao_flutuante', 'btn--sm', loja ? 'btn--ghost' : 'btn--red')}
       </div>
     </div>`;
     })}
@@ -362,13 +342,11 @@ const INDICA_MSG = 'Olá! Não encontrei uma loja JWL na minha região e gostari
 
 const indicacaoCanais = (): Safe => {
   const msg = INDICA_MSG.replace('{lugar}', '');
-  const assunto = encodeURIComponent('Indicação de loja JWL');
   const track = { 'data-track': 'jwl_indicacao_loja_clique', 'data-track-origem': 'lojas_sem_resultado', 'data-msg': INDICA_MSG };
   return html`<div class="indica" data-indica hidden>
   <p class="indica__q"><strong>Não achou uma loja na sua região?</strong> A JWL indica uma revenda que atenda você.</p>
   <div class="flow__btns">
     <a class="btn btn--red btn--sm" href="${waLink(msg)}" rel="noopener" target="_blank"${attrs({ ...track, 'data-track-canal': 'whatsapp', 'data-base': `https://wa.me/${company.whatsapp.number}?text=` })}>${icon('whatsapp')}Pedir indicação no WhatsApp</a>
-    <a class="btn btn--ghost btn--sm" href="${mailto(company.emails.vendas, 'Indicação de loja JWL', msg)}"${attrs({ ...track, 'data-track-canal': 'email', 'data-base': `mailto:${company.emails.vendas}?subject=${assunto}&body=` })}>${icon('mail')}Pedir por e-mail</a>
   </div>
 </div>`;
 };
