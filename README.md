@@ -56,7 +56,7 @@ Site institucional e catálogo da JWL Brasil (microfones, mesas de som e áudio 
 
 ## Contato: WhatsApp com mensagem pronta
 
-A página **Contato** e o **botão flutuante** (“Fale conosco”, em todas as páginas) mostram as mesmas seis opções de “Como podemos ajudar?”. Escolhida a opção, aparece o botão do **WhatsApp** com a mensagem já escrita para aquele assunto; a pessoa completa e envia pelo próprio app. Todas as opções vão para o WhatsApp (11) 99850-2939. Textos, mensagens e evento de cada opção ficam em `CANAIS`, em `src/build/forms.ts`. Sem JavaScript, o botão flutuante abre o WhatsApp direto.
+A página **Contato** e o **botão flutuante** (“Fale conosco”, em todas as páginas) mostram as mesmas seis opções de “Como podemos ajudar?”. Na página Contato, escolhida a opção, aparece o botão do **WhatsApp** com a mensagem já escrita para aquele assunto. No botão flutuante, a opção já abre o WhatsApp direto com essa mensagem, menos “Quero encontrar uma loja”, que mostra antes “Encontrar loja” e “Pedir indicação no WhatsApp”. A pessoa completa e envia pelo próprio app. Todas as opções vão para o WhatsApp (11) 99850-2939. Textos, mensagens e evento de cada opção ficam em `CANAIS`, em `src/build/forms.ts`. Sem JavaScript, o botão flutuante abre o WhatsApp direto.
 
 | Opção | Evento de clique |
 | --- | --- |

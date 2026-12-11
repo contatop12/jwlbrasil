@@ -221,6 +221,8 @@ const fab = (): void => {
       passo();
       (escolhida ?? title).focus();
     } else if (t.closest('[data-fab-close]')) abrir(false);
+    // opção que abre o WhatsApp direto: o link segue normalmente e o painel fecha
+    else if (t.closest('a.fab__opt')) abrir(false);
   });
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && aberto()) abrir(false);

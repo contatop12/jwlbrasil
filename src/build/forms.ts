@@ -188,8 +188,8 @@ type OpcaoKey = (typeof OPCOES)[number]['key'];
 interface Canal {
   titulo: string;
   texto: string;
-  /** versão curta do texto, para o painel do botão flutuante */
-  curto: string;
+  /** texto curto do passo intermediário no painel do botão flutuante (só "Quero encontrar uma loja" tem) */
+  curto?: string;
   /** mensagem que já vai escrita no WhatsApp (a pessoa completa e pode editar) */
   msg: string;
   /** evento de clique (com `canal` = whatsapp e `origem` = contato | botao_flutuante) */
@@ -204,14 +204,12 @@ const CANAIS: Record<OpcaoKey, Canal> = {
     texto: 'A venda direta da JWL é para lojistas, distribuidores e revendedores de todo o Brasil. Fale com a equipe comercial: a mensagem já vai pronta, é só completar com os dados da sua empresa.',
     msg: 'Olá! Quero revender produtos JWL.\nNome:\nEmpresa:\nCidade/UF:\nTipo de operação (loja física, loja online ou distribuidor):',
     evento: 'jwl_novo_revendedor_clique',
-    curto: `Lojistas, distribuidores e revendedores: fale com o comercial. A mensagem já vai pronta para você completar.`,
   },
   revendedor: {
     titulo: 'Atendimento ao revendedor',
     texto: 'Pedidos, reposição, disponibilidade de produtos, entrega ou financeiro: fale com o comercial. Se tiver, informe o número do pedido.',
     msg: 'Olá! Já sou revendedor JWL e preciso de atendimento.\nEmpresa:\nAssunto (pedido, reposição, disponibilidade, entrega ou financeiro):\nNúmero do pedido (se tiver):',
     evento: 'jwl_revendedor_atual_clique',
-    curto: `Pedidos, reposição, disponibilidade, entrega ou financeiro: fale com o comercial.`,
   },
   loja: {
     titulo: 'Encontre uma loja JWL',
@@ -226,7 +224,6 @@ const CANAIS: Record<OpcaoKey, Canal> = {
     texto: 'Conte o modelo do equipamento (nome ou código, se souber) e a sua dúvida.',
     msg: 'Olá! Tenho uma dúvida sobre um produto JWL.\nProduto ou modelo:\nMinha dúvida:',
     evento: 'jwl_duvida_produto_clique',
-    curto: `Conte o modelo do equipamento (nome ou código, se souber) e a sua dúvida.`,
     extra: html`<p class="flow__aside">Quer saber preço ou disponibilidade? Quem informa é a loja revendedora. <a href="/lojas/" data-track="jwl_encontrar_loja_clique" data-track-origem="contato_duvida">Encontrar loja</a></p>`,
   },
   assistencia: {
@@ -234,7 +231,6 @@ const CANAIS: Record<OpcaoKey, Canal> = {
     texto: 'Informe o modelo do equipamento e descreva o problema. Se tiver a nota fiscal, deixe-a em mãos para o atendimento.',
     msg: ASSIST_MSG,
     evento: 'jwl_assistencia_clique',
-    curto: `Informe o modelo do equipamento e descreva o problema. Garantia de ${company.warrantyMonths} meses, com conserto na fábrica.`,
     wa: 'Falar com a assistência no WhatsApp',
     extra: html`<p class="flow__aside">Garantia de ${company.warrantyMonths} meses e conserto na fábrica. <a href="/assistencia-tecnica/">Veja como funciona a assistência</a></p>`,
   },
@@ -243,7 +239,6 @@ const CANAIS: Record<OpcaoKey, Canal> = {
     texto: 'Conte quem você é e qual é o assunto. A equipe JWL encaminha para a área certa.',
     msg: 'Olá! Gostaria de falar com a JWL sobre parceria ou outro assunto.\nNome:\nEmpresa (se houver):\nAssunto:',
     evento: 'jwl_parceria_clique',
-    curto: `Conte quem você é e qual é o assunto. A equipe JWL encaminha para a área certa.`,
   },
 };
 
@@ -264,34 +259,38 @@ const painelCanal = (k: OpcaoKey): Safe => {
 // ---------- botão flutuante (todas as páginas) ----------
 
 /**
- * Painel "Como podemos ajudar?" do botão flutuante: as mesmas seis opções da página Contato; cada uma mostra
- * o WhatsApp com a mensagem do assunto. Sem JavaScript, o botão abre o WhatsApp direto (src/client/core.ts).
+ * Painel "Como podemos ajudar?" do botão flutuante: as mesmas seis opções da página Contato. Cada uma abre o
+ * WhatsApp direto com a mensagem do assunto, menos "Quero encontrar uma loja", que mostra antes a busca de lojas
+ * e o pedido de indicação. Sem JavaScript, o botão abre o WhatsApp direto (src/client/core.ts).
  */
-export const fabContato = (): Safe => html`<div class="fab" data-fab>
+export const fabContato = (): Safe => {
+  const loja = CANAIS.loja;
+  return html`<div class="fab" data-fab>
   <div class="fab__panel" id="fab-painel" role="dialog" aria-labelledby="fab-t" data-fab-panel hidden>
     <div class="fab__head">
       <p class="fab__t" id="fab-t" tabindex="-1">Como podemos ajudar?</p>
       <button type="button" class="fab__x" data-fab-close aria-label="Fechar">${icon('close')}</button>
     </div>
     <ul class="fab__opts" data-fab-opts>
-      ${OPCOES.map((o) => html`<li><button type="button" class="fab__opt" data-fab-opt="${o.key}" aria-controls="fab-${o.key}">${o.label}${icon('arrow')}</button></li>`)}
+      ${OPCOES.map((o) =>
+        o.key === 'loja'
+          ? html`<li><button type="button" class="fab__opt" data-fab-opt="loja" aria-controls="fab-loja">${o.label}${icon('arrow')}</button></li>`
+          : html`<li><a class="fab__opt fab__opt--wa" href="${waLink(CANAIS[o.key].msg)}" rel="noopener" target="_blank" data-track="${CANAIS[o.key].evento}" data-track-canal="whatsapp" data-track-origem="botao_flutuante">${o.label}${icon('whatsapp')}</a></li>`,
+      )}
     </ul>
-    ${OPCOES.map((o) => {
-      const c = CANAIS[o.key];
-      const loja = o.key === 'loja';
-      return html`<div class="fab__flow" id="fab-${o.key}" data-fab-flow="${o.key}" hidden>
+    <div class="fab__flow" id="fab-loja" data-fab-flow="loja" hidden>
       <button type="button" class="fab__back" data-fab-back>${icon('arrow')}Outras opções</button>
-      <p class="fab__ft" tabindex="-1">${c.titulo}</p>
-      <p class="fab__txt">${c.curto}</p>
+      <p class="fab__ft" tabindex="-1">${loja.titulo}</p>
+      <p class="fab__txt">${loja.curto}</p>
       <div class="fab__btns">
-        ${loja ? html`<a class="btn btn--red btn--sm" href="/lojas/" data-track="jwl_encontrar_loja_clique" data-track-origem="botao_flutuante">${icon('search')}Encontrar loja</a>` : ''}
-        ${whatsBtn(c, 'botao_flutuante', 'btn--sm', loja ? 'btn--ghost' : 'btn--red')}
+        <a class="btn btn--red btn--sm" href="/lojas/" data-track="jwl_encontrar_loja_clique" data-track-origem="botao_flutuante">${icon('search')}Encontrar loja</a>
+        ${whatsBtn(loja, 'botao_flutuante', 'btn--sm', 'btn--ghost')}
       </div>
-    </div>`;
-    })}
+    </div>
   </div>
   <a class="wa-float" href="${waLink('Olá! Vim do site da JWL e gostaria de atendimento.')}" rel="noopener" target="_blank" aria-label="Fale com a JWL" data-fab-toggle>${icon('whatsapp')}<span>Fale conosco</span></a>
 </div>`;
+};
 
 // ---------- modo formulário (desligado; reative em FORMULARIOS_CONTATO) ----------
 

@@ -3137,14 +3137,24 @@ main:focus {
   cursor: pointer;
   transition: border-color 0.15s;
 }
+a.fab__opt {
+  text-decoration: none;
+}
 .fab__opt:hover {
   border-color: var(--red);
+  color: var(--ink);
 }
 .fab__opt .i {
   flex: none;
   width: 18px;
   height: 18px;
   color: var(--red);
+}
+/* opções que abrem o WhatsApp direto: ícone do WhatsApp no lugar da seta */
+.fab__opt--wa .i {
+  width: 22px;
+  height: 22px;
+  color: #1faa53;
 }
 .fab__back {
   display: inline-flex;
